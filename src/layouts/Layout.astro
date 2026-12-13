@@ -25,6 +25,7 @@ import '@fontsource/bowlby-one-sc';
 </html>
 
 <style is:global>
+/* GENEREL STYLING */
 	html,
 	body {
 		margin: 0;
@@ -32,12 +33,72 @@ import '@fontsource/bowlby-one-sc';
 		height: 100%;
 	}
 
+	/* CSS VARIABLER */
+	 :root {
+    /* Burgundy */
+    --burgundy-01: #73202e;
+    --burgundy-02: #852f38;
+
+    /* Beige */
+    --beige-01: #fbf8f1;
+    --beige-02: #f7eeda;
+    --beige-03: #f5e8cd;
+
+    /* Blue */
+    --blue-01: #d9e5ef;
+
+    /* Black */
+    --black-01: #200508;
+  }
+
+
+	
+	/* GENEREL STYLING, FONTS */
 	body {
   font-family: 'Inter Variable', sans-serif;
-	}
+	color: var(--black-01);
+  background-color: var(--beige-01);}
 h1, h2, h3 {
   font-family: 'Bowlby One SC', sans-serif;
   font-weight: 400;
+  color: var(--burgundy-02);
 }
+
+ /* Mobil */
+  h1 {
+    font-size: 2.25rem;
+  }
+
+  h2 {
+    font-size: 1.75rem;
+  }
+
+  h3 {
+    font-size: 1.125rem;
+  }
+
+  p {
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+
+  /* Desktop */
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3.5rem;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+    }
+
+    h3 {
+      font-size: 1.5rem;
+    }
+
+    p {
+      font-size: 1.125rem;
+    }
+  }
   
 </style>
