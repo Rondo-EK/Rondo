@@ -1,0 +1,73 @@
+---
+
+import Layout from '../../layouts/Layout.astro';
+export async function getStaticPaths() {
+
+const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
+const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2"
+
+
+const options = {
+    headers: { apikey: apikey },
+
+}
+  const response = await fetch(endpoint, options);
+  const data: any[] = await response.json();
+
+  return data.map((produkt) => {
+      return {
+          params: { id: produkt.id.toString() },
+      props: { produkt },
+    };
+  });
+}
+
+//  toString laver tal om til tekst
+
+const { id } = Astro.params;
+const { produkt } = Astro.props;
+---
+
+<Layout>
+    <a class="tilbage-pil" href="/sortiment">← Tilbage til sortiment</a>
+    <section class="produkt-detaljer">
+        <img src="" alt="">
+
+        <div class="produkt-information">
+
+            <div class="produkt-tekst">
+                <h1>{produkt.titel}</h1>
+                <p>{produkt.beskrivelse}</p>
+                <p>pris skal indsættes i supabase, og så her</p>
+            </div>
+            <div class="produkt-accordion">
+                <h2>Yderlig information</h2>
+                <details>
+                    <summary>Råvarer</summary>
+                    <p>{produkt.ingredienser}</p>
+                </details>
+                <details>
+              <summary>Allergener</summary>
+              <p>{produkt.allergener}</p>  
+                </details>
+                <details>
+                    <summary>Rondo anbefaler</summary>
+                    <p>{produkt.anbefaling}</p>
+                </details>
+            </div>
+        </div>
+    </section>
+</Layout>
+
+
+<style>
+    .tilbage-pil {
+        color: var(--burgundy-01);
+        font-weight: 500;
+        font-size: 1rem;
+    }
+    .tilbage-pil:hover {
+        color: var(--burgundy-02);
+        font-weight: 600;
+    }
+</style>

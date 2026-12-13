@@ -18,9 +18,15 @@ import '@fontsource/bowlby-one-sc';
 		<title>Layout - Rondo</title>
 	</head>
 	<body>
-		<Header />
-		<slot />
-		<Footer />
+    <header>
+      <Header />
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer>
+      <Footer />
+    </footer>
 	</body>
 </html>
 
@@ -58,6 +64,14 @@ import '@fontsource/bowlby-one-sc';
   font-family: 'Inter Variable', sans-serif;
 	color: var(--black-01);
   background-color: var(--beige-01);}
+
+  header, main, footer {
+    margin: 0 2rem 0 2rem;}
+    
+  @media (min-width: 700px) {
+  header, main, footer {
+    margin: 0 6rem 0 6rem;
+  }} 
 h1, h2, h3 {
   font-family: 'Bowlby One SC', sans-serif;
   font-weight: 400;
