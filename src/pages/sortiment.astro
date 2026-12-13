@@ -1,0 +1,226 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Produktcard from "../components/Produktcard.astro";
+
+const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
+const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2"
+
+const options = {
+    headers: {apikey: apikey},
+}; 
+
+const data = await fetch (endpoint, options).then((res) => res.json());
+
+---
+
+<Layout>
+<h1>Udforsk bagværk</h1>
+<p>Hos Rondo arbejder vi med sæsonbaserede produkter, med råvarer fra lokale forhandlere. Vores bagere eksperimenterer med bagværk og afprøver nye kombinationer. Kom ned i butikken, for at se hvad dagens udvalg er, eller følg med og få nyheder på Instagram. 
+<br> <br>
+Du kan stort set altid finde en række produkter, der indgår i vores faste sortiment. Dem kan du læse mere om, her. </p>
+
+
+<section class="sortiment-container">
+        <h2 class="sortiment-h2">Vores faste sortiment</h2>
+        <p class="sortiment-p">Dine faste favoritter fra Rondo - bagt med kærlighed til håndværket.
+        </p>
+<div class="produkt-grid">
+    {data.map((produkt) => (
+        <Produktcard produkt={produkt} />
+    ))}
+</div>
+</section>
+
+<section id="bestilling-section">
+<h2>Større Bestillinger</h2>
+<p>Mangler du bagværk til en fødselsdag, til kontoret eller en anden anledning? Så hjælper vi gerne. Brug formularen til at skrive en henvendelse til os, om hvad du ønsker – så vender vi tilbage inden for 3 dage.
+
+Formularen er til større bestillinger. Ved mindre køb er du altid velkommen til at kigge forbi bageriet. Vær opmærksom på, at dele af vores sortiment følger årstiderne og derfor kan variere.
+
+Ønsker du en løbende aftale eller et samarbejde, så kontakt os på hello@rondo.dk.</p>
+
+    <form id="webform">
+        <div class="form-grid">
+
+            <div class="form-gruppe">
+                <label for="navn">Navn</label>
+                <input type="text" id="navn" name="navn" required>
+                <p class="error" id="navn-error">Indtast et navn</p>
+            </div>
+            <div class="form-gruppe">
+                <label for="email">Email adresse</label>
+                <input type="email" id="email" name="email" required>
+                <p class="error" id="email-error">Indtast en gyldig email adresse</p>
+            </div>
+            <div class="form-gruppe">
+                <label for="telefon">Telefonnummer (valgfrit)</label>
+                <input type="tel" id="telefon" name="telefon">
+            </div>
+            <div class="form-gruppe">
+                <label for="dato">Dato for afhentning</label>
+                <input type="date" id="dato" name="dato" required>
+                <p class="error" id="dato-error">Vælg en dato for afhentning</p>
+                
+            </div>
+            <div class="form-gruppe">
+                <label for="anledning">Anledning (hvis relevant)</label>
+                <input type="text" id="anledning" name="anledning">
+            </div>
+            <div class="form-gruppe">
+                <label for="virksomhed">Virksomhed (hvis relevant)</label>
+                <input type="text" id="virksomhed" name="virksomhed">
+            </div>
+        </div>
+            <div class="form-gruppe">
+                <label for="bestilling">Bestilling og bemærkninger</label>
+
+        <p id="beskrivelse">
+            Beskriv venligst hvad du ønsker at bestille, og hvis du
+            har eventuelle bemærkninger, allergener eller andet.
+        </p>
+
+        <textarea id="bestilling" name="bestilling" rows="6"
+        aria-describedby="beskrivelse" required></textarea>
+        <p class="error" id="bestilling-error">Beskriv hvad du ønsker at bestille, og om du har nogle yderligere bemærkninger</p>
+
+    </div>
+
+    <div>
+
+
+        <button type="submit">Send bestillingsforspørgsel</button>
+        <p>Bemærk: Det tager op til 3 dage for os at behandle din bestillingsforspørgsel. Din bestilling er først bekræftet, når du har modtaget en bekræftende mail fra os.</p>
+    </div>
+
+    </form>
+</section>
+</Layout>
+
+<style>
+    /* STYLING AF PRODUKTVISNING */
+    .sortiment-h2, .sortiment-p {
+        color: var(--beige-02);
+    
+    }
+    .sortiment-container {
+        background-color: var(--burgundy-01);
+        padding: 0.5rem 1rem;
+        border-radius: 8px;
+    
+    }
+
+    .produkt-grid {
+        display: grid;
+        gap: 1rem;
+    }
+
+    @media (min-width: 700px) {
+      .produkt-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 2rem;
+        margin: 2rem;
+    }  }
+
+
+
+    /* STYLING AF FORMULAR */
+    
+    #webform {background-color: var(--blue-01);
+    padding: 2rem;
+border-radius: 8px;
+margin: 3rem auto;
+max-width: fit-content;
+}
+
+    .form-gruppe {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+    }
+
+    label {
+    font-weight: bold;
+}
+
+    input, textarea {
+    background-color: var(--beige-01);
+    border: none;
+    border-radius: 10px;
+    padding: 1rem;
+    font: inherit;
+}
+
+button {
+    background-color: var(--burgundy-02);
+    color: var(--beige-02);
+    padding: 1rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+
+
+    @media (min-width: 700px) {
+      .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 2rem;
+        row-gap: 1rem;
+      }  }
+
+
+
+/* FORMULAR - FUNKTIONALITET OG TILGÆNGELIGHED */
+
+/* tilføj * hvis required */
+.form-gruppe:has([required]) label::after {
+    content: " *";
+    color: var(--burgundy-01);
+}
+
+/* Skjul fejlbeskeder */
+.error {
+    display: none;
+    color: darkred;
+    font-size: 1rem;
+    margin: 0;
+}
+
+/* Vis fejlbeskeder ved ugyldigt input */
+.form-gruppe:has(:user-invalid) .error {
+    display: block;
+}
+
+/* Rød kant ved ugyldigt input */
+input:user-invalid,
+textarea:user-invalid {
+    outline: 2px solid var(--burgundy-01);
+}
+
+/* Highlighter det tekstfelt, der er klikket på */
+input:focus,
+textarea:focus,
+button:focus {
+    outline: 2px solid rgba(128, 128, 128, 0.607);
+    outline-offset: 3px;
+}
+ 
+</style>
+
+
+<script>
+// PREVENT POP UP PÅ FORMULAR
+const form = document.querySelector("#webform");
+
+form.addEventListener("invalid", cancelPopup, true);
+function cancelPopup(event) {
+  event.preventDefault();
+  form.querySelector(":user-invalid").focus();
+}
+
+</script>

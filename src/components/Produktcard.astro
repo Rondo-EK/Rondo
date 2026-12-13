@@ -1,0 +1,68 @@
+---
+const {produkt} = Astro.props;
+---
+
+
+<div class="grid-card">
+
+    <a class="card-link" href=`/produkter/${produkt.id}`>
+        <article class="card">
+            <img src="https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/object/public/produkt-billeder/${produkt.id}/thumbnail.webp" alt="">
+            <div class="card-text">
+                <h3>{produkt.titel}</h3>
+                <p>{produkt.card_beskrivelse}</p>
+                <span class="card-knap">Læs mere</span>
+            </div>
+        </article>
+    </a>
+</div>
+    
+<style>
+
+    .card {
+    display: grid;
+    grid-template-columns: 2fr 3fr;
+    gap: 1rem;
+    background-color: var(--beige-03);
+    padding: 0.5rem;
+    border-radius: 5px;
+    height: 100%;
+    box-sizing: border-box;
+  }
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 5px;
+  }
+  .card-text {
+    display: flex;
+    flex-direction: column;
+  }
+
+    .card-knap {
+    margin-top: auto;
+    background-color: var(--burgundy-02);
+    color: var(--beige-01);
+    padding: 0.3rem 0.6rem;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: background-color 0.1s ease;
+    width: fit-content;
+  }
+
+  .card-knap:hover {
+    background-color: var(--burgundy-01);
+    font-weight: 800;
+  }
+
+  .card-link {
+    text-decoration: none;
+  }
+  .card-link p {color: var(--black-01);
+font-weight: 500;}
+  
+</style>
