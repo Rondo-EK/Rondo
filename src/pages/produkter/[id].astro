@@ -31,29 +31,36 @@ const { produkt } = Astro.props;
 <Layout>
     <a class="tilbage-pil" href="/sortiment">← Tilbage til sortiment</a>
     <section class="produkt-detaljer">
-        <img src="" alt="">
+        <img src={`https://honajuiuzwqsgkthgfun.supabase.co/storage/v1/object/public/produkt-billeder/image/${produkt.id}.webp`} alt="">
 
         <div class="produkt-information">
 
             <div class="produkt-tekst">
                 <h1>{produkt.titel}</h1>
                 <p>{produkt.beskrivelse}</p>
-                <p>pris skal indsættes i supabase, og så her</p>
+                <p class="pris">{produkt.pris} kr.</p>
             </div>
-            <div class="produkt-accordion">
-                <h2>Yderlig information</h2>
-                <details>
-                    <summary>Råvarer</summary>
-                    <p>{produkt.ingredienser}</p>
-                </details>
-                <details>
-              <summary>Allergener</summary>
-              <p>{produkt.allergener}</p>  
-                </details>
-                <details>
-                    <summary>Rondo anbefaler</summary>
-                    <p>{produkt.anbefaling}</p>
-                </details>
+            <img class="pb" src="/blue-pb.svg" alt="">
+            <div>
+
+                <div class="produkt-accordion">
+                    <details>
+                        <summary>Råvarer</summary>
+                        <p>{produkt.ingredienser}</p>
+                    </details>
+                    <details>
+                        <summary>Allergener</summary>
+                        <p>{produkt.allergener}</p>  
+                    </details>
+                    <details>
+                        <summary>Rondo anbefaler</summary>
+                        <p>{produkt.anbefaling}</p>
+                    </details>
+                </div>
+            </div>
+            <div class="produkt-knapper">
+                <a class="bestil-knap" href="/sortiment#bestilling-section">Gå til bestillingsformular</a>
+                <a class="sortiment-link" href="/sortiment">Eller se mere fra sortimentet</a>
             </div>
         </div>
     </section>
@@ -61,13 +68,148 @@ const { produkt } = Astro.props;
 
 
 <style>
+    .pb {width: 50%;
+        max-width: 250px;
+        display: block;
+    margin: 2rem auto;}
     .tilbage-pil {
         color: var(--burgundy-01);
         font-weight: 500;
         font-size: 1rem;
+        text-decoration: none; 
+        margin-top: 2rem;
     }
     .tilbage-pil:hover {
         color: var(--burgundy-02);
         font-weight: 600;
+        text-decoration: underline;
     }
+
+.produkt-detaljer {
+    background-color: var(--beige-03);
+    border-radius: 8px;
+    padding: 1rem;
+    margin: 2rem 0 3rem;
+}
+
+
+@media (min-width:700px) {
+.produkt-detaljer {
+display: grid;
+grid-template-columns: 2fr 3fr;
+gap: 3rem;
+}
+.produkt-detaljer > img {
+        width: 100%;
+        margin: 0;
+        position: sticky;
+        top: 6rem;
+        align-self: start;
+    }
+}
+
+
+    .produkt-detaljer > img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 8px;
+    margin: 0 auto;
+}
+
+.produkt-tekst h1 {
+    overflow-wrap: break-word;
+    hyphens: auto;
+}
+
+.pris {
+    text-align: right;
+    margin-right: 1rem;
+      font-family: 'Bowlby One SC', sans-serif;
+  font-weight: 400;
+  color: var(--burgundy-02);
+  font-size: 1.2rem;
+}
+
+/* STYLING AF ACCORDION */
+
+.produkt-accordion {
+    margin-top: 3rem;
+    border-top: 2px solid var(--burgundy-01);
+}
+
+.produkt-accordion details {
+    border-bottom: 2px solid var(--burgundy-01);
+}
+
+.produkt-accordion summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.25rem 1rem 0.4rem;
+
+ font-family: 'Bowlby One SC', sans-serif;
+  font-weight: 400;
+  color: var(--burgundy-02);
+  font-size: 1.6rem;
+    cursor: pointer;
+    list-style: none;
+}
+
+.produkt-accordion summary::-webkit-details-marker {
+    display: none;
+}
+
+.produkt-accordion summary::after {
+    content: "✚";
+    font-size: 1.5rem;
+    font-weight: 400;
+    transition: transform 0.3s ease;
+}
+
+.produkt-accordion details[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.produkt-accordion p {
+    margin: 0;
+    padding: 0 0.4rem 1.5rem;
+    line-height: 1.55;
+}
+
+.produkt-knapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 3rem;
+}
+
+.bestil-knap {
+    background-color: #c3d6e8;
+    color: var(--black);
+    padding: 0.9rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.bestil-knap:hover {
+    background-color: #aec8e0;
+}
+
+.sortiment-link {
+    color: black;
+    font-size: 1rem;
+    font-style: italic;
+    text-decoration: none;
+    margin-bottom: 2rem;
+}
+
+.sortiment-link:hover {
+    text-decoration: underline;
+}
+
 </style>
