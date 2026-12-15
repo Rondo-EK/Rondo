@@ -1,9 +1,47 @@
 ---
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import heroVideo from "../assets/1213.mov?url";
 ---
 
 <Layout>
 
-	<h1>hello world</h1>
-	<p>hello hello hehe </p>
+    <!-- Hero -->
+<section class="hero">
+    <video autoplay muted loop playsinline>
+        <source src={heroVideo} type="video/quicktime" />
+    </video>
+</section>
+
+    <!-- Besøg os -->
+    <section class="besog-os">
+    </section>
+
+    <!-- Sortiment -->
+
+    <!-- Bestillinger -->
+
+    <!-- Ugens tilbud -->
+    <section class="ugens-tilbud">
+    </section>
+
+    <!-- Kom indenfor -->
+    <section class="kom-indenfor">
+    </section>
+
 </Layout>
+
+<style>
+.hero {
+    position: relative;
+    width: 100%;
+    height: 500px;
+    overflow: hidden;
+}
+
+.hero video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}. 
+</style>
