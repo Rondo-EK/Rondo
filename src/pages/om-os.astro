@@ -1,0 +1,565 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Grafik og logo
+import bagbageriet from "../assets/Grafik og Logo/bagbageriet.svg?url";
+import samarbejdspartnere from "../assets/Grafik og Logo/samarbejdspartnere.png";
+
+// Billeder
+import img2 from "../assets/Images/img2.webp";
+import img3 from "../assets/Images/img3.webp";
+import img4 from "../assets/Images/img4.webp";
+import img5 from "../assets/Images/img5.webp";
+import img13 from "../assets/Images/img13.webp";
+import img8 from "../assets/Images/img8.webp";
+import img11 from "../assets/Images/img11.webp";
+import img12 from "../assets/Images/img12.webp";
+import img15 from "../assets/Images/img15.webp";
+---
+
+<Layout>
+
+  <!-- Hero -->
+
+  <section class="hero">
+
+    <img
+      src={img2.src}
+      alt="Teamet foran Rondo"
+      class="hero-billede"
+    />
+
+    <h1 class="hero-logo">
+      <img src={bagbageriet} alt="Bag bageriet" />
+    </h1>
+
+  </section>
+
+
+  <!-- Rondos historie -->
+
+  <section class="historie">
+
+    <div class="historie-tekst">
+
+      <h2>Rondos historie</h2>
+
+      <p>
+        Rondo blev til med et ønske om at skabe et lille,
+        lokalt surdejsbageri på Nørrebro, hvor godt håndværk,
+        kvalitet og fællesskab går hånd i hånd.
+      </p>
+
+      <p>
+        Her på Sjællandsgade bager vi hver morgen fra bunden
+        i vores eget bageri. Når du træder ind ad døren,
+        kan du kigge direkte ind til bagerne og følge med i,
+        hvad der bliver tryllet frem. Vi elsker at eksperimentere
+        med nye smage og lade årstidernes råvarer inspirere
+        vores bagværk.
+      </p>
+
+      <p>
+        Vi tager vores håndværk seriøst, men ikke nødvendigvis
+        os selv. Her er der højt til loftet, lidt skæv musik
+        og plads til personlighed.
+      </p>
+
+      <p>
+        Vi er stolte af at være en del af Nørrebro og sætter
+        stor pris på alle de mennesker, der kigger forbi.
+        Lige fra vores stamkunder, hvis bestillinger vi
+        efterhånden kan udenad, til dem, der besøger os
+        for første gang.
+      </p>
+
+    </div>
+
+    <img
+      src={img13.src}
+      alt="Medarbejder med surdejsbrød foran Rondo"
+      class="historie-billede"
+      loading="lazy"
+    />
+
+  </section>
+
+
+  <!-- Teamet bag brødet -->
+
+  <section class="team">
+
+    <img
+      src={img4.src}
+      alt="To medarbejdere med friskbagt bagværk"
+      class="team-billede"
+      loading="lazy"
+    />
+
+    <div class="team-tekst">
+
+      <h2>Teamet bag brødet</h2>
+
+      <p>
+        Vi møder tidligt, inden Nørrebrogade er vågnet.
+        Mens de første surdejsbrød får skorpe i stenovnen,
+        gør vi klar ved disken og sætter musik på.
+        Når vi åbner den røde dør kl. 7.30 på hverdage,
+        står vi klar til at tage imod dig med friskbagt
+        brød og en kop kaffe.
+      </p>
+
+      <p>
+        Her har hver bager sit speciale. I årevis har vi
+        prøvet os frem med mel, smør og hævetider for
+        at finde den saftige krumme i surdejsbrødet
+        og de tynde, sprøde lag i croissanten.
+        Og vi prøver stadig nye ting. Spørg os bare,
+        hvad der er kommet ud af ovnen i dag.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- Lokale råvarer -->
+
+  <section class="raavarer">
+
+    <div class="raavarer-tekst">
+
+      <h2>Lokale råvarer</h2>
+
+      <p>
+        Det skal ikke være en hemmelighed, at vi går op
+        i gode råvarer, økologi og støtte til andre
+        uafhængige virksomheder. Derfor køber vi vores
+        råvarer fra nogle af de bedste på markedet.
+      </p>
+
+      <p>
+        Vi bruger mel fra Kornby Mølle, Økomølleriet
+        og Aurion. Vores kaffe kommer fra danske
+        og B-corp certificerede Coffee Collective.
+      </p>
+
+      <p>
+        Når du kommer ned i bageriet ser du også vores
+        lækre udvalg af chokolade fra Friss-Holm,
+        kaffebønner fra Saftig Kaffe, lokalt producerede
+        drikkevarer og meget mere. Vi lader os inspirere
+        af sæsonens råvarer og de muligheder, der følger
+        med årets gang. For os er gode råvarer grundlaget
+        for godt bagværk, og vi går ikke på kompromis
+        med hverken smag eller kvalitet.
+      </p>
+
+    </div>
+
+    <div class="raavarer-galleri">
+
+      <img
+        src={img11.src}
+        alt="Friske røde ribs"
+        loading="lazy"
+      />
+
+      <img
+        src={img3.src}
+        alt="Friske rabarber"
+        loading="lazy"
+      />
+
+      <img
+        src={img15.src}
+        alt="Bagværk med danske jordbær"
+        loading="lazy"
+      />
+
+      <img
+        src={img8.src}
+        alt="Friske æbler"
+        loading="lazy"
+      />
+
+      <img
+        src={img5.src}
+        alt="Orange frugter til bagværk"
+        loading="lazy"
+      />
+
+      <img
+        src={img12.src}
+        alt="Kirsebær i bageriet"
+        loading="lazy"
+      />
+
+    </div>
+
+  </section>
+
+
+  <!-- Samarbejder og leverandører -->
+
+  <section class="samarbejder">
+
+    <div class="samarbejder-tekst">
+
+      <h2>Samarbejder &amp; leverandører</h2>
+
+      <p>
+        Vi sætter en ære i at samarbejde med andre lokale
+        virksomheder, caféer og restauranter. For os
+        er det vigtigt at støtte op om de selvstændige
+        erhvervsdrivende og det fællesskab, vi har her
+        på Nørrebro.
+      </p>
+
+      <p>
+        Vi samarbejder blandt andet med Sjællandsgade Bad,
+        Spidsroden, Gaarden og Gaden og flere lokale
+        producenter, som deler vores interesse for kvalitet
+        og godt håndværk. Vi tror på, at vi står stærkere
+        sammen, og at de små, selvstændige virksomheder
+        er med til at gøre Nørrebro til noget helt særligt.
+      </p>
+
+      <p>
+        Har du en café, restaurant eller butik, og kunne
+        du tænke dig at samarbejde med os? Så kig forbi
+        og fortæl os, hvad du har i tankerne - vi er
+        altid åbne for nye idéer.
+      </p>
+
+    </div>
+
+    <img
+      src={samarbejdspartnere.src}
+      alt="Rondos samarbejdspartnere og leverandører"
+      class="samarbejdslogoer"
+      loading="lazy"
+    />
+
+    <div class="kontakt">
+
+      <a href="mailto:hello@rondo.dk" class="knap">
+        Kontakt os →
+      </a>
+
+    </div>
+
+  </section>
+
+</Layout>
+
+
+<style>
+
+  /* GENEREL STYLING */
+
+  h2 {
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  p {
+    line-height: 1.75;
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .knap {
+    display: inline-block;
+    background-color: var(--burgundy-01);
+    color: var(--beige-01);
+    padding: 1rem 2.5rem;
+    border-radius: 0.4rem;
+    text-decoration: none;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .knap:hover {
+    background-color: var(--burgundy-02);
+  }
+
+  .knap:focus-visible {
+    outline: 2px solid var(--burgundy-01);
+    outline-offset: 4px;
+  }
+
+
+  /* HERO */
+
+  .hero {
+    position: relative;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    margin-left: -2rem;
+    margin-right: -2rem;
+  }
+
+  .hero-billede {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .hero-logo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 85%;
+    margin: 0;
+  }
+
+  .hero-logo img {
+    display: block;
+    width: 100%;
+  }
+
+
+  /* RONDOS HISTORIE */
+
+  .historie {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin: 4rem auto;
+  }
+
+  .historie-billede {
+    display: block;
+    width: 100%;
+    aspect-ratio: 9 / 10;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    margin-top: 6rem;
+  }
+
+  .historie-tekst p:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* TEAMET BAG BRØDET */
+
+  .team {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    max-width: 70rem;
+    margin: 0 auto 4rem;
+  }
+
+  .team-billede {
+    display: block;
+    width: 100%;
+    aspect-ratio: 8 / 7;
+    object-fit: cover;
+    border-radius: 0.4rem;
+    margin-top: 1.5rem;
+  }
+
+  .team-tekst {
+    grid-row: 1;
+  }
+
+  .team-tekst p:last-child {
+    margin-bottom: 0;
+  }
+
+
+  /* LOKALE RÅVARER */
+
+  .raavarer {
+    max-width: 70rem;
+    margin: 0 auto 4rem;
+  }
+
+  .raavarer-tekst {
+    max-width: 43rem;
+  }
+
+  .raavarer-galleri {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+    margin-top: 2rem;
+    margin-bottom: -4rem;
+  }
+
+  .raavarer-galleri img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 0.4rem;
+  }
+
+
+  /* SAMARBEJDER OG LEVERANDØRER */
+
+  .samarbejder {
+    max-width: 70rem;
+    margin: 0 auto 5rem;
+  }
+
+  .samarbejder-tekst {
+    max-width: 50rem;
+  }
+
+  .samarbejdslogoer {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 3rem auto;
+  }
+
+  .kontakt {
+    text-align: center;
+    margin-top: -2rem;
+  }
+
+
+  /* DESKTOP */
+
+  @media (min-width: 700px) {
+
+    .hero {
+      margin-left: -6rem;
+      margin-right: -6rem;
+    }
+
+  }
+
+
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+
+    h2 {
+      margin-bottom: 2rem;
+    }
+
+    p {
+      margin-bottom: 2rem;
+    }
+
+
+    /* Hero */
+
+    .hero {
+      aspect-ratio: 2.05 / 1;
+    }
+
+    .hero-logo {
+      width: 68%;
+    }
+
+
+    /* Rondos historie */
+
+    .historie {
+      margin-top: 6rem;
+      margin-bottom: 7rem;
+    }
+
+
+    /* Teamet bag brødet */
+
+    .team {
+      margin-bottom: 7rem;
+    }
+
+
+    /* Lokale råvarer */
+
+    .raavarer {
+      margin-bottom: 9rem;
+    }
+
+    .raavarer-galleri {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+      margin-top: 2.5rem;
+    }
+
+
+    /* Samarbejder og leverandører */
+
+    .samarbejder {
+      margin-bottom: 7rem;
+    }
+
+    .samarbejdslogoer {
+      width: 88%;
+      margin-top: 5rem;
+      margin-bottom: 5rem;
+    }
+
+  }
+
+
+  /* DESKTOP - TEKST OG BILLEDER */
+
+  @media (min-width: 1024px) {
+
+    /* Rondos historie */
+
+    .historie {
+      grid-template-columns: 1.4fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+
+    /* Teamet bag brødet */
+
+    .team {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 4.5rem;
+      align-items: center;
+    }
+
+    .team-tekst {
+      grid-row: auto;
+    }
+
+  }
+  
+/* MOBIL */
+
+@media (max-width: 767px) {
+
+  .historie {
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+
+  .historie-tekst {
+    margin: 0;
+    padding: 0;
+  }
+
+  .historie-tekst p:last-child {
+    margin-bottom: 0;
+  }
+
+  .historie-billede {
+    margin: 0;
+  }
+
+  .samarbejder-tekst h2 {
+  font-size: clamp(0.7rem, 4vw, 1.5rem);
+  white-space: nowrap;
+}
+
+}
+
+</style>
