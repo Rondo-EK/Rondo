@@ -15,8 +15,7 @@ const data = await fetch (endpoint, options).then((res) => res.json());
 
 <Layout>
 <h1>Udforsk bagværk</h1>
-<p>Hos Rondo arbejder vi med sæsonbaserede produkter, med råvarer fra lokale forhandlere. Vores bagere eksperimenterer med bagværk og afprøver nye kombinationer. Kom ned i butikken, for at se hvad dagens udvalg er, eller følg med og få nyheder på Instagram. 
-<br> <br>
+<p>Hos Rondo arbejder vi med sæsonbaserede produkter, med råvarer fra lokale forhandlere. Vores bagere eksperimenterer med bagværk og afprøver nye kombinationer. Kom ned i butikken, for at se hvad dagens udvalg er, eller følg med og få nyheder på Instagram.  </p><p>
 Du kan stort set altid finde en række produkter, der indgår i vores faste sortiment. Dem kan du læse mere om, her. </p>
 
 
@@ -31,15 +30,34 @@ Du kan stort set altid finde en række produkter, der indgår i vores faste sort
 </div>
 </section>
 
+<img class="pb" src="/red-pb.svg" alt="">
+
 <section id="bestilling-section">
 <h2>Større Bestillinger</h2>
-<p>Mangler du bagværk til en fødselsdag, til kontoret eller en anden anledning? Så hjælper vi gerne. Brug formularen til at skrive en henvendelse til os, om hvad du ønsker – så vender vi tilbage inden for 3 dage.
+<p>
+    Mangler du bagværk til en fødselsdag, til kontoret
+    eller en anden anledning? Så hjælper vi gerne.
+    Brug formularen til at fortælle os, hvad du ønsker,
+    så vender vi tilbage inden for 3 dage.
+</p>
 
-Formularen er til større bestillinger. Ved mindre køb er du altid velkommen til at kigge forbi bageriet. Vær opmærksom på, at dele af vores sortiment følger årstiderne og derfor kan variere.
+<p>
+    <strong>Formularen er til større bestillinger.</strong>
+    Ved mindre køb er du altid velkommen til at kigge
+    forbi bageriet. Vær opmærksom på, at dele af vores
+    sortiment følger årstiderne og derfor kan variere.
+</p>
 
-Ønsker du en løbende aftale eller et samarbejde, så kontakt os på hello@rondo.dk.</p>
+<p>
+    Ønsker du en løbende aftale eller et samarbejde,
+    så kontakt os på
+    <a href="mailto:hello@rondo.dk">hello@rondo.dk</a>.
+</p>
 
     <form id="webform">
+        <div class="form-top">
+            <img src="/blue-croissant.svg" alt="">
+        </div>
         <div class="form-grid">
 
             <div class="form-gruppe">
@@ -85,27 +103,44 @@ Formularen er til større bestillinger. Ved mindre køb er du altid velkommen ti
 
     </div>
 
-    <div>
+    <div class="form-afslutning">
 
 
         <button type="submit">Send bestillingsforspørgsel</button>
         <p>Bemærk: Det tager op til 3 dage for os at behandle din bestillingsforspørgsel. Din bestilling er først bekræftet, når du har modtaget en bekræftende mail fra os.</p>
     </div>
+<div class="form-bund"></div>
 
     </form>
 </section>
 </Layout>
 
 <style>
+
+    p {
+        max-width: 65ch;
+    }
     /* STYLING AF PRODUKTVISNING */
     .sortiment-h2, .sortiment-p {
         color: var(--beige-02);
-    
+    text-align: center;
     }
+
+    .sortiment-h2 {
+        margin-bottom: 0;
+
+    }
+
+     .sortiment-p {
+        font-weight: 500;
+        margin: 0.3rem auto 2rem ;
+     }
+
     .sortiment-container {
         background-color: var(--burgundy-01);
         padding: 0.5rem 1rem;
         border-radius: 8px;
+        margin-top: 3rem;
     
     }
 
@@ -126,11 +161,20 @@ Formularen er til større bestillinger. Ved mindre køb er du altid velkommen ti
 
     /* STYLING AF FORMULAR */
     
-    #webform {background-color: var(--blue-01);
+    /* #webform {background-color: var(--blue-01);
     padding: 2rem;
 border-radius: 8px;
 margin: 3rem auto;
 max-width: fit-content;
+} */
+
+#webform {
+    background-color: var(--blue-01);
+    padding: 2rem;
+    border-radius: 8px;
+    margin: 3rem auto;
+    width: 100%;
+    box-sizing: border-box;
 }
 
     .form-gruppe {
@@ -147,8 +191,8 @@ max-width: fit-content;
     input, textarea {
     background-color: var(--beige-01);
     border: none;
-    border-radius: 10px;
-    padding: 1rem;
+    border-radius: 8px;
+    padding: 0.7rem;
     font: inherit;
 }
 
@@ -163,6 +207,20 @@ button {
     font-weight: 600;
 }
 
+.form-afslutning 
+{ text-align: center;}
+.form-afslutning p {
+    font-size: 0.9rem;
+    font-style: italic;
+    max-width: 50ch;
+    margin: 1.5rem auto;
+}
+
+#beskrivelse {
+    font-size: 0.95rem;
+    margin: 0 0 0.2rem;
+}
+
 
 
     @media (min-width: 700px) {
@@ -171,7 +229,10 @@ button {
         grid-template-columns: 1fr 1fr;
         column-gap: 2rem;
         row-gap: 1rem;
-      }  }
+      } 
+    #webform {
+        padding: 3rem 5rem;
+    } }
 
 
 
@@ -209,7 +270,41 @@ button:focus {
     outline: 2px solid rgba(128, 128, 128, 0.607);
     outline-offset: 3px;
 }
+
+
+.pb {
+    display: block;
+    margin: 3rem auto;
+    width: 50%;
+    max-width: 250px;
+}
  
+
+/* VISUEL STYLING AF FORM */
+.form-top {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.form-top img {
+    width: 40px;
+    height: auto;
+}
+
+.form-top::before,
+.form-top::after {
+    content: "";
+    background-color: #25247a;
+    height: 2px;
+    flex: 1;
+}
+.form-bund {
+    border-bottom: 2px solid #25247a;
+    margin-top: 2rem;
+}
+
 </style>
 
 
@@ -222,5 +317,8 @@ function cancelPopup(event) {
   event.preventDefault();
   form.querySelector(":user-invalid").focus();
 }
+
+
+
 
 </script>
