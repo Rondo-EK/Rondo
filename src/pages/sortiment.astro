@@ -2,323 +2,463 @@
 import Layout from "../layouts/Layout.astro";
 import Produktcard from "../components/Produktcard.astro";
 
+// Grafik
+import blaaCroissant from "../assets/Grafik og Logo/blaacrossiant.svg?url";
+import roedCroissant from "../assets/Grafik og Logo/crossiant.svg?url";
+
 const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
-const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2"
+const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2";
 
+// Hent produkter fra Supabase
 const options = {
-    headers: {apikey: apikey},
-}; 
+  headers: {
+    apikey: apikey,
+  },
+};
 
-const data = await fetch (endpoint, options).then((res) => res.json());
+const response = await fetch(endpoint, options);
+
+if (!response.ok) {
+  throw new Error("Kunne ikke hente produkter fra Supabase");
+}
+
+// Datatype for produkter
+interface Produkt {
+  id: number | string;
+  titel: string;
+  card_beskrivelse: string;
+}
+
+const data: Produkt[] = await response.json();
 
 ---
 
 <Layout>
-<h1>Udforsk bagværk</h1>
-<p>Hos Rondo arbejder vi med sæsonbaserede produkter, med råvarer fra lokale forhandlere. Vores bagere eksperimenterer med bagværk og afprøver nye kombinationer. Kom ned i butikken, for at se hvad dagens udvalg er, eller følg med og få nyheder på Instagram.  </p><p>
-Du kan stort set altid finde en række produkter, der indgår i vores faste sortiment. Dem kan du læse mere om, her. </p>
+  <!-- Introduktion -->
+  <section class="introduktion">
+    <h1>Udforsk bagværk</h1>
 
+    <p>
+      Hos Rondo arbejder vi med sæsonbaserede produkter, med
+      råvarer fra lokale forhandlere. Vores bagere eksperimenterer
+      med bagværk og afprøver nye kombinationer. Kom ned i butikken,
+      for at se hvad dagens udvalg er, eller følg med og få
+      nyheder på Instagram.
+    </p>
 
-<section class="sortiment-container">
-        <h2 class="sortiment-h2">Vores faste sortiment</h2>
-        <p class="sortiment-p">Dine faste favoritter fra Rondo - bagt med kærlighed til håndværket.
-        </p>
-<div class="produkt-grid">
-    {data.map((produkt) => (
+    <p>
+      Du kan stort set altid finde en række produkter, der
+      indgår i vores faste sortiment. Dem kan du læse mere om, her.
+    </p>
+  </section>
+
+  <!-- Sortiment -->
+  <section class="sortiment-container">
+    <h2 class="sortiment-h2">Vores faste sortiment</h2>
+
+    <p class="sortiment-p">
+      Dine faste favoritter fra Rondo - bagt med kærlighed
+      til håndværket.
+    </p>
+
+    <div class="produkt-grid">
+      {data.map((produkt) => (
         <Produktcard produkt={produkt} />
-    ))}
-</div>
-</section>
+      ))}
+    </div>
+  </section>
 
-<img class="pb" src="/red-pb.svg" alt="">
+  <img src={roedCroissant} alt="" class="pb" />
 
-<section id="bestilling-section">
-<h2>Større Bestillinger</h2>
-<p>
-    Mangler du bagværk til en fødselsdag, til kontoret
-    eller en anden anledning? Så hjælper vi gerne.
-    Brug formularen til at fortælle os, hvad du ønsker,
-    så vender vi tilbage inden for 3 dage.
-</p>
+<!-- Større bestillinger -->
+  <section id="bestilling-section">
+    <h2>Større bestillinger</h2>
 
-<p>
-    <strong>Formularen er til større bestillinger.</strong>
-    Ved mindre køb er du altid velkommen til at kigge
-    forbi bageriet. Vær opmærksom på, at dele af vores
-    sortiment følger årstiderne og derfor kan variere.
-</p>
+    <p>
+      Mangler du bagværk til en fødselsdag, til kontoret
+      eller en anden anledning? Så hjælper vi gerne.
+      Brug formularen til at fortælle os, hvad du ønsker,
+      så vender vi tilbage inden for 3 dage.
+    </p>
 
-<p>
-    Ønsker du en løbende aftale eller et samarbejde,
-    så kontakt os på
-    <a href="mailto:hello@rondo.dk">hello@rondo.dk</a>.
-</p>
+    <p>
+      <span class="understreget">Formularen er til større bestillinger. </span>
+      Ved mindre køb er du altid velkommen til at kigge
+      forbi bageriet. Vær opmærksom på, at dele af vores
+      sortiment følger årstiderne og derfor kan variere.
+    </p>
 
+    <p>
+      Ønsker du en løbende aftale eller et samarbejde,
+      så kontakt os på  
+      <a href="mailto:hello@rondo.dk"> hello@rondo.dk</a>.
+    </p>
+    <!-- Bestillingsformular -->
     <form id="webform">
+      <div class="form-ramme">
         <div class="form-top">
-            <img src="/blue-croissant.svg" alt="">
+            <img src={blaaCroissant} alt="" />
         </div>
+
         <div class="form-grid">
+          <div class="form-gruppe">
+            <label for="navn">Navn</label>
+            <input type="text" id="navn" name="navn" required />
+            <p class="error" id="navn-error">
+              Indtast et navn
+            </p>
+          </div>
 
-            <div class="form-gruppe">
-                <label for="navn">Navn</label>
-                <input type="text" id="navn" name="navn" required>
-                <p class="error" id="navn-error">Indtast et navn</p>
-            </div>
-            <div class="form-gruppe">
-                <label for="email">Email adresse</label>
-                <input type="email" id="email" name="email" required>
-                <p class="error" id="email-error">Indtast en gyldig email adresse</p>
-            </div>
-            <div class="form-gruppe">
-                <label for="telefon">Telefonnummer (valgfrit)</label>
-                <input type="tel" id="telefon" name="telefon">
-            </div>
-            <div class="form-gruppe">
-                <label for="dato">Dato for afhentning</label>
-                <input type="date" id="dato" name="dato" required>
-                <p class="error" id="dato-error">Vælg en dato for afhentning</p>
-                
-            </div>
-            <div class="form-gruppe">
-                <label for="anledning">Anledning (hvis relevant)</label>
-                <input type="text" id="anledning" name="anledning">
-            </div>
-            <div class="form-gruppe">
-                <label for="virksomhed">Virksomhed (hvis relevant)</label>
-                <input type="text" id="virksomhed" name="virksomhed">
-            </div>
+          <div class="form-gruppe">
+            <label for="email">E-mailadresse</label>
+            <input type="email" id="email" name="email" required />
+            <p class="error" id="email-error">
+              Indtast en gyldig e-mailadresse
+            </p>
+          </div>
+
+          <div class="form-gruppe">
+            <label for="dato">Dato for afhentning</label>
+            <input type="date" id="dato" name="dato" required />
+            <p class="error" id="dato-error">
+              Vælg en dato for afhentning
+            </p>
+          </div>
+
+          <div class="form-gruppe">
+            <label for="telefon">Telefonnummer (valgfrit)</label>
+            <input type="tel" id="telefon" name="telefon" />
+          </div>
+
+          <div class="form-gruppe">
+            <label for="anledning">Anledning (hvis relevant)</label>
+            <input type="text" id="anledning" name="anledning" />
+          </div>
+
+          <div class="form-gruppe">
+            <label for="virksomhed">Virksomhed (hvis relevant)</label>
+            <input type="text" id="virksomhed" name="virksomhed" />
+          </div>
         </div>
-            <div class="form-gruppe">
-                <label for="bestilling">Bestilling og bemærkninger</label>
 
-        <p id="beskrivelse">
+        <div class="form-gruppe">
+          <label for="bestilling">Bestilling og bemærkninger</label>
+
+          <p id="beskrivelse">
             Beskriv venligst hvad du ønsker at bestille, og hvis du
             har eventuelle bemærkninger, allergener eller andet.
-        </p>
+          </p>
 
-        <textarea id="bestilling" name="bestilling" rows="6"
-        aria-describedby="beskrivelse" required></textarea>
-        <p class="error" id="bestilling-error">Beskriv hvad du ønsker at bestille, og om du har nogle yderligere bemærkninger</p>
+          <textarea
+            id="bestilling"
+            name="bestilling"
+            rows="6"
+            aria-describedby="beskrivelse"
+            required
+          ></textarea>
 
-    </div>
+          <p class="error" id="bestilling-error">
+            Beskriv hvad du ønsker at bestille, og om du har
+            nogle yderligere bemærkninger.
+          </p>
+        </div>
 
-    <div class="form-afslutning">
+        <div class="form-afslutning">
+          <button type="submit">
+            Send bestillingsforespørgsel
+          </button>
 
-
-        <button type="submit">Send bestillingsforspørgsel</button>
-        <p>Bemærk: Det tager op til 3 dage for os at behandle din bestillingsforspørgsel. Din bestilling er først bekræftet, når du har modtaget en bekræftende mail fra os.</p>
-    </div>
-<div class="form-bund"></div>
-
+          <p>
+            Bemærk: Det tager op til 3 dage for os at
+            behandle din bestillingsforespørgsel.
+            Din bestilling er først bekræftet, når du har
+            modtaget en bekræftende mail fra os.
+          </p>
+        </div>
+      </div>
     </form>
-</section>
+  </section>
+
+  <script>
+  // Hent bestillingsformularen
+  const form = document.querySelector<HTMLFormElement>("#webform");
+
+  // Håndter ugyldige formularfelter
+  form?.addEventListener("invalid", cancelPopup, true);
+
+  function cancelPopup(event: Event) {
+    event.preventDefault();
+
+    // Flyt fokus til det første ugyldige felt
+    const ugyldigtFelt =
+      form?.querySelector<HTMLElement>(":invalid");
+
+    ugyldigtFelt?.focus();
+  }
+</script>
+
 </Layout>
 
+
 <style>
+/* GENEREL STYLING */
 
-    p {
-        max-width: 65ch;
-    }
-    /* STYLING AF PRODUKTVISNING */
-    .sortiment-h2, .sortiment-p {
-        color: var(--beige-02);
-    text-align: center;
-    }
+  p {
+    max-width: 65ch;
+  }
 
-    .sortiment-h2 {
-        margin-bottom: 0;
+  .understreget {
+    text-decoration: underline;
+    text-underline-offset: 0.2rem;
+  }
 
-    }
+/* INTRODUKTION */
 
-     .sortiment-p {
-        font-weight: 500;
-        margin: 0.3rem auto 2rem ;
-     }
+  .introduktion {
+    max-width: 70rem;
+    margin-inline: auto;
+  }
 
-    .sortiment-container {
-        background-color: var(--burgundy-01);
-        padding: 0.5rem 1rem;
-        border-radius: 8px;
-        margin-top: 3rem;
-    
-    }
+/* SORTIMENT */
 
-    .produkt-grid {
-        display: grid;
-        gap: 1rem;
-    }
-
-    @media (min-width: 700px) {
-      .produkt-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2rem;
-        margin: 2rem;
-    }  }
-
-
-
-    /* STYLING AF FORMULAR */
-    
-    /* #webform {background-color: var(--blue-01);
-    padding: 2rem;
-border-radius: 8px;
-margin: 3rem auto;
-max-width: fit-content;
-} */
-
-#webform {
-    background-color: var(--blue-01);
-    padding: 2rem;
-    border-radius: 8px;
-    margin: 3rem auto;
-    width: 100%;
+  .sortiment-container {
+    background-color: var(--burgundy-01);
+    max-width: 70rem;
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    margin: 3rem auto 0;
     box-sizing: border-box;
-}
+  }
 
-    .form-gruppe {
+  .sortiment-h2,
+  .sortiment-p {
+    color: var(--beige-02);
+    text-align: center;
+  }
+
+  .sortiment-h2 {
+    margin-bottom: 0;
+  }
+
+  .sortiment-p {
+    font-weight: 500;
+    margin: 0.3rem auto 2rem;
+  }
+
+  .produkt-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* DEKORATIV GRAFIK */
+
+  .pb {
+    display: block;
+    margin: 3rem auto;
+    width: 50%;
+    max-width: 15.625rem;
+  }
+
+  /* STØRRE BESTILLINGER */
+
+  #bestilling-section {
+    max-width: 70rem;
+    margin-inline: auto;
+  }
+
+  /* BESTILLINGSFORMULAR */
+
+  #webform {
+    background-color: var(--blue-01);
+    max-width: 70rem;
+    width: 100%;
+    margin: 3rem auto;
+    padding: 2rem;
+    border-radius: 0.4rem;
+    box-sizing: border-box;
+  }
+
+  .form-ramme {
+    position: relative;
+    border: 0.2rem solid #292477;
+    padding: 3rem 4.5rem 2.5rem;
+  }
+
+  .form-top {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: var(--blue-01);
+    padding: 0 1rem;
+  }
+
+  .form-top img {
+    display: block;
+    width: 3rem;
+    height: auto;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 3.5rem;
+    row-gap: 2rem;
+    margin-bottom: 4.5rem;
+  }
+
+  .form-gruppe {
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
-    margin-bottom: 1.5rem;
-    }
+    gap: 0.3rem;
+    min-width: 0;
+  }
 
-    label {
-    font-weight: bold;
-}
+  label {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--black-01);
+  }
 
-    input, textarea {
+  input,
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
     background-color: var(--beige-01);
     border: none;
-    border-radius: 8px;
-    padding: 0.7rem;
+    border-radius: 0.4rem;
+    padding: 0.8rem;
     font: inherit;
-}
+  }
 
-button {
-    background-color: var(--burgundy-02);
-    color: var(--beige-02);
-    padding: 1rem;
+  input {
+    min-height: 3rem;
+  }
+
+  textarea {
+    min-height: 13rem;
+    resize: vertical;
+  }
+
+  #beskrivelse {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    max-width: 50ch;
+    margin: 0 0 1.5rem;
+  }
+
+  .form-afslutning {
+    text-align: center;
+    margin-top: 2rem;
+  }
+
+  .form-afslutning button {
+    background-color: var(--burgundy-01);
+    color: var(--beige-01);
+    padding: 0.8rem 1rem;
     border: none;
-    border-radius: 8px;
+    border-radius: 0.4rem;
     cursor: pointer;
     font-size: 1rem;
     font-weight: 600;
-}
+  }
 
-.form-afslutning 
-{ text-align: center;}
-.form-afslutning p {
-    font-size: 0.9rem;
+  .form-afslutning button:hover {
+    background-color: var(--burgundy-02);
+  }
+
+  .form-afslutning p {
+    max-width: 34ch;
+    margin: 2rem auto 0;
+    font-size: 0.8rem;
     font-style: italic;
-    max-width: 50ch;
-    margin: 1.5rem auto;
-}
+    line-height: 1.5;
+  }
 
-#beskrivelse {
-    font-size: 0.95rem;
-    margin: 0 0 0.2rem;
-}
+  /* FORMULAR - FUNKTIONALITET OG TILGÆNGELIGHED */
 
+  /* Markering af obligatoriske felter */
 
-
-    @media (min-width: 700px) {
-      .form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 2rem;
-        row-gap: 1rem;
-      } 
-    #webform {
-        padding: 3rem 5rem;
-    } }
-
-
-
-/* FORMULAR - FUNKTIONALITET OG TILGÆNGELIGHED */
-
-/* tilføj * hvis required */
-.form-gruppe:has([required]) label::after {
+  .form-gruppe:has([required]) label::after {
     content: " *";
     color: var(--burgundy-01);
-}
+  }
 
-/* Skjul fejlbeskeder */
-.error {
+  /* Fejlbeskeder */
+
+  .error {
     display: none;
     color: darkred;
     font-size: 1rem;
     margin: 0;
-}
+  }
 
-/* Vis fejlbeskeder ved ugyldigt input */
-.form-gruppe:has(:user-invalid) .error {
+  .form-gruppe:has(:user-invalid) .error {
     display: block;
-}
+  }
 
-/* Rød kant ved ugyldigt input */
-input:user-invalid,
-textarea:user-invalid {
+  /* Markering af ugyldige felter */
+
+  input:user-invalid,
+  textarea:user-invalid {
     outline: 2px solid var(--burgundy-01);
-}
+  }
 
-/* Highlighter det tekstfelt, der er klikket på */
-input:focus,
-textarea:focus,
-button:focus {
-    outline: 2px solid rgba(128, 128, 128, 0.607);
-    outline-offset: 3px;
-}
+  /* Fokusmarkering */
 
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--burgundy-01);
+    outline-offset: 4px;
+  }
 
-.pb {
-    display: block;
-    margin: 3rem auto;
-    width: 50%;
-    max-width: 250px;
-}
- 
+  /* DESKTOP */
 
-/* VISUEL STYLING AF FORM */
-.form-top {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    margin-bottom: 2rem;
-}
+  @media (min-width: 768px) {
+    /* Sortiment */
 
-.form-top img {
-    width: 40px;
-    height: auto;
-}
+    .produkt-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      margin: 2rem;
+    }
+  }
 
-.form-top::before,
-.form-top::after {
-    content: "";
-    background-color: #25247a;
-    height: 2px;
-    flex: 1;
-}
-.form-bund {
-    border-bottom: 2px solid #25247a;
-    margin-top: 2rem;
-}
+  /* MOBIL */
 
+  @media (max-width: 767px) {
+    /* Bestillingsformular */
+
+    #webform {
+      padding: 1rem;
+    }
+
+    .form-ramme {
+      padding: 2.5rem 1rem 1.5rem;
+    }
+
+    .form-top img {
+      width: 2.5rem;
+    }
+
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    textarea {
+      min-height: 10rem;
+    }
+
+    .form-afslutning button {
+      font-size: 0.875rem;
+    }
+  }
 </style>
 
 
-<script>
-// PREVENT POP UP PÅ FORMULAR
-const form = document.querySelector("#webform");
 
-form.addEventListener("invalid", cancelPopup, true);
-function cancelPopup(event) {
-  event.preventDefault();
-  form.querySelector(":user-invalid").focus();
-}
-
-
-
-
-</script>

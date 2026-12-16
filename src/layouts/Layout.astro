@@ -1,33 +1,45 @@
 ---
+// Komponenter
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import '@fontsource-variable/inter';
-import '@fontsource/bowlby-one-sc';
 
+// Skrifttyper
+import "@fontsource-variable/inter";
+import "@fontsource/bowlby-one-sc";
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="robots" content="noindex">
-		<title>Layout - Rondo</title>
-	</head>
-	<body>
-    <header>
+<html lang="da">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+       <meta name="robots" content="noindex" />
+
+    <meta
+      name="description"
+      content="Besøg Rondo, dit lokale surdejsbageri på Nørrebro. Gå på opdagelse i vores friskbagte surdejsbrød, bagværk, ugens tilbud og større bestillinger."
+    />
+
+    <title>Rondo - Surdejsbageri på Nørrebro</title>
+  </head>
+
+	  <body>
+    <!-- Header -->
+    <div class="header-layout">
       <Header />
-    </header>
+    </div>
+
+    <!-- Sidens indhold -->
     <main>
       <slot />
     </main>
-    <footer>
+
+    <!-- Footer -->
+    <div class="footer-layout">
       <Footer />
-    </footer>
-	</body>
+    </div>
+  </body>
 </html>
 
 <style is:global>
@@ -65,13 +77,23 @@ import '@fontsource/bowlby-one-sc';
 	color: var(--black-01);
   background-color: var(--beige-01);}
 
-  header, main, footer {
-    margin: 0 2rem 0 2rem;}
+  .header-layout,
+.footer-layout,
+header,
+main,
+footer {
+  margin: 0 2rem 0 2rem;
+}
     
   @media (min-width: 700px) {
-  header, main, footer {
+  .header-layout,
+  .footer-layout,
+  header,
+  main,
+  footer {
     margin: 0 6rem 0 6rem;
-  }} 
+  }
+}
 h1, h2, h3 {
   font-family: 'Bowlby One SC', sans-serif;
   font-weight: 400;

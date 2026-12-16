@@ -1,215 +1,385 @@
 ---
+import Layout from "../../layouts/Layout.astro";
+import croissant from "../../assets/Grafik og Logo/crossiant.svg?url";
 
-import Layout from '../../layouts/Layout.astro';
-export async function getStaticPaths() {
-
-const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
-const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2"
-
-
-const options = {
-    headers: { apikey: apikey },
-
+// Datatype for produkter
+interface Produkt {
+  id: number | string;
+  titel: string;
+  beskrivelse: string;
+  pris: number | string;
+  ingredienser: string;
+  allergener: string;
+  anbefaling: string;
 }
-  const response = await fetch(endpoint, options);
-  const data: any[] = await response.json();
 
+// Generer produktsider
+export async function getStaticPaths() {
+  // Forbindelse til Supabase
+  const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
+  const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2";
+
+  // Hent produkter fra Supabase
+  const options = {
+    headers: {
+      apikey: apikey,
+    },
+  };
+
+  const response = await fetch(endpoint, options);
+
+  if (!response.ok) {
+    throw new Error("Kunne ikke hente produkter fra Supabase");
+  }
+
+  const data: Produkt[] = await response.json();
+
+  // Opret en side for hvert produkt
   return data.map((produkt) => {
-      return {
-          params: { id: produkt.id.toString() },
+    return {
+      params: { id: produkt.id.toString() },
       props: { produkt },
     };
   });
 }
 
-//  toString laver tal om til tekst
-
-const { id } = Astro.params;
+// Hent produktets data
 const { produkt } = Astro.props;
 ---
 
 <Layout>
-    <a class="tilbage-pil" href="/sortiment">← Tilbage til sortiment</a>
-    <section class="produkt-detaljer">
-        <img src={`https://honajuiuzwqsgkthgfun.supabase.co/storage/v1/object/public/produkt-billeder/image/${produkt.id}.webp`} alt="">
+  <!-- Tilbage til sortiment -->
+  <a href="/sortiment" class="tilbage-pil">
+    ← Tilbage til sortiment
+  </a>
 
-        <div class="produkt-information">
+  <!-- Produktdetaljer -->
+  <section class="produkt-detaljer">
+    <img
+      src={`https://honajuiuzwqsgkthgfun.supabase.co/storage/v1/object/public/produkt-billeder/image/${produkt.id}.webp`}
+      alt={produkt.titel}
+    />
 
-            <div class="produkt-tekst">
-                <h1>{produkt.titel}</h1>
-                <p>{produkt.beskrivelse}</p>
-                <p class="pris">{produkt.pris} kr.</p>
-            </div>
-            <img class="pb" src="/blue-pb.svg" alt="">
-            <div>
+    <div class="produkt-information">
+      <div class="produkt-tekst">
+        <h1>{produkt.titel}</h1>
+        <p>{produkt.beskrivelse}</p>
+        <p class="pris">{produkt.pris} kr.</p>
+      </div>
 
-                <div class="produkt-accordion">
-                    <details>
-                        <summary>Råvarer</summary>
-                        <p>{produkt.ingredienser}</p>
-                    </details>
-                    <details>
-                        <summary>Allergener</summary>
-                        <p>{produkt.allergener}</p>  
-                    </details>
-                    <details>
-                        <summary>Rondo anbefaler</summary>
-                        <p>{produkt.anbefaling}</p>
-                    </details>
-                </div>
-            </div>
-            <div class="produkt-knapper">
-                <a class="bestil-knap" href="/sortiment#bestilling-section">Gå til bestillingsformular</a>
-                <a class="sortiment-link" href="/sortiment">Eller se mere fra sortimentet</a>
-            </div>
+      <img src={croissant} alt="" class="pb" />
+
+      <div>
+
+    <!-- Produktinformation -->
+        <div class="produkt-accordion">
+          <details>
+            <summary>Råvarer</summary>
+            <p>{produkt.ingredienser}</p>
+          </details>
+
+          <details>
+            <summary>Allergener</summary>
+            <p>{produkt.allergener}</p>
+          </details>
+
+          <details>
+            <summary>Rondo anbefaler</summary>
+            <p>{produkt.anbefaling}</p>
+          </details>
         </div>
-    </section>
+      </div>
+
+    <!-- Produktknapper -->
+      <div class="produkt-knapper">
+        <a href="/sortiment#bestilling-section" class="bestil-knap">
+          Gå til bestillingsformular
+        </a>
+
+        <a href="/sortiment" class="sortiment-link">
+          Eller se mere fra sortimentet
+        </a>
+      </div>
+    </div>
+  </section>
 </Layout>
 
 
 <style>
-    .pb {width: 50%;
-        max-width: 250px;
-        display: block;
-    margin: 2rem auto;}
-    .tilbage-pil {
-        color: var(--burgundy-01);
-        font-weight: 500;
-        font-size: 1rem;
-        text-decoration: none; 
-        margin-top: 2rem;
-    }
-    .tilbage-pil:hover {
-        color: var(--burgundy-02);
-        font-weight: 600;
-        text-decoration: underline;
-    }
+  /* DEKORATIV GRAFIK */
 
-.produkt-detaljer {
+  .produkt-information .pb {
+    display: block;
+    width: 50%;
+    max-width: 15.625rem;
+    margin: 2rem auto;
+  }
+
+  /* TILBAGE TIL SORTIMENT */
+
+  .tilbage-pil {
+    display: block;
+    max-width: 70rem;
+    color: var(--burgundy-01);
+    font-weight: 500;
+    font-size: 1rem;
+    text-decoration: none;
+    margin: 2rem auto 0;
+  }
+
+  .tilbage-pil:hover {
+    color: var(--burgundy-02);
+    font-weight: 600;
+    text-decoration: underline;
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
+  }
+
+  /* PRODUKTDETALJER */
+
+  .produkt-detaljer {
     background-color: var(--beige-03);
-    border-radius: 8px;
+    max-width: 70rem;
+    border-radius: 0.5rem;
     padding: 1rem;
-    margin: 2rem 0 3rem;
-}
+    margin: 2rem auto 3rem;
+    box-sizing: border-box;
+  }
 
-
-@media (min-width:700px) {
-.produkt-detaljer {
-display: grid;
-grid-template-columns: 2fr 3fr;
-gap: 3rem;
-}
-.produkt-detaljer > img {
-        width: 100%;
-        margin: 0;
-        position: sticky;
-        top: 6rem;
-        align-self: start;
-    }
-}
-
-
-    .produkt-detaljer > img {
+  .produkt-detaljer > img {
     display: block;
     width: 100%;
     aspect-ratio: 1 / 1;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 0.5rem;
     margin: 0 auto;
-}
+  }
 
-.produkt-tekst h1 {
+  .produkt-information {
+    min-width: 0;
+  }
+
+  .produkt-tekst h1 {
     overflow-wrap: break-word;
     hyphens: auto;
-}
+  }
 
-.pris {
+  .pris {
     text-align: right;
     margin-right: 1rem;
-      font-family: 'Bowlby One SC', sans-serif;
-  font-weight: 400;
-  color: var(--burgundy-02);
-  font-size: 1.2rem;
-}
+    font-family: "Bowlby One SC", sans-serif;
+    font-weight: 400;
+    color: var(--burgundy-02);
+    font-size: 1.2rem;
+  }
 
-/* STYLING AF ACCORDION */
+  /* ACCORDION */
 
-.produkt-accordion {
+  .produkt-accordion {
     margin-top: 3rem;
     border-top: 2px solid var(--burgundy-01);
-}
+  }
 
-.produkt-accordion details {
+  .produkt-accordion details {
     border-bottom: 2px solid var(--burgundy-01);
-}
+  }
 
-.produkt-accordion summary {
+  .produkt-accordion summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
     padding: 1rem 1.25rem 1rem 0.4rem;
-
- font-family: 'Bowlby One SC', sans-serif;
-  font-weight: 400;
-  color: var(--burgundy-02);
-  font-size: 1.6rem;
+    font-family: "Bowlby One SC", sans-serif;
+    font-weight: 400;
+    color: var(--burgundy-02);
+    font-size: 1.6rem;
     cursor: pointer;
     list-style: none;
-}
+  }
 
-.produkt-accordion summary::-webkit-details-marker {
+  .produkt-accordion summary::-webkit-details-marker {
     display: none;
-}
+  }
 
-.produkt-accordion summary::after {
+  .produkt-accordion summary::after {
     content: "✚";
     font-size: 1.5rem;
     font-weight: 400;
+    flex-shrink: 0;
     transition: transform 0.3s ease;
-}
+  }
 
-.produkt-accordion details[open] summary::after {
+  .produkt-accordion details[open] summary::after {
     transform: rotate(45deg);
-}
+  }
 
-.produkt-accordion p {
+  .produkt-accordion p {
     margin: 0;
     padding: 0 0.4rem 1.5rem;
     line-height: 1.55;
-}
+  }
 
-.produkt-knapper {
+  /* PRODUKTKNAPPER */
+
+  .produkt-knapper {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 1.5rem;
     margin-top: 3rem;
-}
+  }
 
-.bestil-knap {
+  .bestil-knap {
+    display: inline-block;
     background-color: #c3d6e8;
-    color: var(--black);
+    color: var(--black-01);
     padding: 0.9rem 1.5rem;
-    border-radius: 8px;
+    border-radius: 0.5rem;
     font-size: 1rem;
     font-weight: 600;
     text-decoration: none;
-}
+    text-align: center;
+  }
 
-.bestil-knap:hover {
+  .bestil-knap:hover {
     background-color: #aec8e0;
-}
+  }
 
-.sortiment-link {
-    color: black;
+  .sortiment-link {
+    color: var(--black-01);
     font-size: 1rem;
     font-style: italic;
     text-decoration: none;
+    text-align: center;
     margin-bottom: 2rem;
-}
+  }
 
-.sortiment-link:hover {
+  .sortiment-link:hover {
     text-decoration: underline;
-}
+  }
 
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+    /* Produktdetaljer */
+    
+    .produkt-detaljer {
+      display: grid;
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+      max-width: 70rem;
+      gap: 2.5rem;
+      padding: 1.5rem;
+    }
+
+    .produkt-detaljer > img {
+      position: sticky;
+      top: 6rem;
+      align-self: start;
+      margin: 0;
+    }
+
+    .produkt-tekst h1 {
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      margin-top: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .produkt-tekst p {
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .produkt-tekst .pris {
+      font-size: 1.2rem;
+    }
+
+    /* Dekorativ grafik */
+
+    .produkt-information .pb {
+      max-width: 12rem;
+      margin: 1.5rem auto;
+    }
+
+    /* Accordion */
+
+    .produkt-accordion {
+      margin-top: 1.5rem;
+    }
+
+    .produkt-accordion summary {
+      font-size: 1.3rem;
+      padding: 0.8rem 1rem 0.8rem 0.4rem;
+    }
+
+    /* Produktknapper */
+
+    .produkt-knapper {
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+
+    /* Tilbage til sortiment */
+
+    .tilbage-pil {
+      max-width: 60rem;
+    }
+  }
+
+  /* MOBIL */
+
+  @media (max-width: 767px) {
+    /* Produktdetaljer */
+
+    .produkt-tekst h1 {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      margin-top: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    /* Dekorativ grafik */
+
+    .produkt-information .pb {
+      margin: 1.5rem auto;
+    }
+
+    /* Accordion */
+
+    .produkt-accordion {
+      margin-top: 2rem;
+    }
+
+    .produkt-accordion summary {
+      font-size: 1.15rem;
+      padding: 0.8rem 0.4rem;
+    }
+
+    .produkt-accordion summary::after {
+      font-size: 1.25rem;
+    }
+
+    /* Produktknapper */
+
+    .produkt-knapper {
+      margin-top: 2rem;
+      gap: 1rem;
+    }
+
+    .bestil-knap,
+    .sortiment-link {
+      font-size: 0.875rem;
+    }
+  }
+
+  /* REDUCERET BEVÆGELSE */
+
+  @media (prefers-reduced-motion: reduce) {
+    .produkt-accordion summary::after {
+      transition: none;
+    }
+  }
 </style>

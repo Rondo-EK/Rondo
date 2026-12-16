@@ -3,45 +3,59 @@ import instagram from "../assets/instagram-svgrepo-com.svg?url";
 import facebook from "../assets/facebook-rounded-svgrepo-com.svg?url";
 ---
 <footer class="footer">
+// Grafik og logo
+import rondoLogo from "../assets/Grafik og Logo/rondo.svg?url";
+import instagramLogo from "../assets/Grafik og Logo/instagram.svg?url";
+import facebookLogo from "../assets/Grafik og Logo/facebook.svg?url";
+---
 
+<!-- Blå skillelinje -->
+<div class="footer-line" aria-hidden="true"></div>
+
+<footer class="footer">
+  <!-- Logo og sociale medier -->
   <div class="footer-brand">
-    <img src="/src/assets/Grafik og Logo/rondo.svg" alt="rondologo">
+    <img src={rondoLogo} alt="Rondo" class="footer-logo" />
 
     <div class="social-icons">
-
-      <a href="https://www.instagram.com/rondo_cph/" aria-label="Rondo på Instagram">
-        <img src="/src/assets/instagram-svgrepo-com.svg" alt="Instagramlogo" />
+      <a
+        href="https://www.instagram.com/rondo_cph/"
+        aria-label="Rondo på Instagram"
+      >
+        <img src={instagramLogo} alt="" />
       </a>
 
-      <a href="https://www.facebook.com/rondocph/" aria-label="Rondo på Facebook">
-        <img src="/src/assets/facebook-rounded-svgrepo-com.svg" alt="Facebooklogo" />
+      <a
+        href="https://www.facebook.com/rondocph/"
+        aria-label="Rondo på Facebook"
+      >
+        <img src={facebookLogo} alt="" />
       </a>
-
     </div>
   </div>
 
 
+    <!-- Åbningstider -->
   <div class="footer-hours">
-    <h3>Åbningstider</h3>
+    <h2>Åbningstider</h2>
 
     <div class="opening-hours">
-
       <div>
         <p>Mandag - fredag</p>
         <p>07.30-17.00</p>
       </div>
 
       <div>
-        <p>Lørdag-søndag</p>
+        <p>Lørdag - søndag</p>
         <p>08.00-16.00</p>
       </div>
-
     </div>
   </div>
 
 
+    <!-- Adresse -->
   <div class="footer-address">
-    <h3>Find os</h3>
+    <h2>Find os</h2>
 
     <a href="https://www.google.com/maps/search/?api=1&query=Rondo%2C%20Sj%C3%A6llandsgade%207%2C%202200%20K%C3%B8benhavn%20N">
       Sjællandsgade 7,<br />
@@ -49,22 +63,24 @@ import facebook from "../assets/facebook-rounded-svgrepo-com.svg?url";
     </a>
   </div>
 
-
+  <!-- Kontaktoplysninger -->
   <div class="footer-contact">
-    <h3>Kontakt</h3>
+    <h2>Kontakt</h2>
 
-    <p>Mail: 
+    <p>
+      Mail:
       <a href="mailto:hello@rondo.dk">hello@rondo.dk</a>
     </p>
 
-    <p>Telefon:
+    <p>
+      Telefon:
       <a href="tel:+4555550990">5555 0990</a>
     </p>
   </div>
 
 
+    <!-- Virksomhedsoplysninger og juridiske links -->
   <div class="footer-bottom">
-
     <div class="footer-links">
       <a href="https://rondo.dk/privatliv/">Privatlivspolitik</a>
       <a href="https://www.findsmiley.dk/app/989070">Kontrolrapport</a>
@@ -74,168 +90,173 @@ import facebook from "../assets/facebook-rounded-svgrepo-com.svg?url";
       <p>Rondo ApS</p>
       <p>CVR: 42027995</p>
     </div>
-
   </div>
 
 </footer>
 
 <style>
 
-  /* MOBILE FIRST */
+   /* GENEREL STYLING */
 
   .footer {
-    background-color: #FBF8F0;
+    background-color: #fbf8f0;
     color: #000000;
-
     display: flex;
     flex-direction: column;
     align-items: center;
-
     text-align: center;
-    gap: 45px;
-    padding: 45px 20px;
+    gap: 2.8125rem;
+    padding: 2.8125rem 1.25rem;
   }
 
-  .footer-brand {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 25px;
-  }
-
-  .footer-logo {
-    width: 180px;
-    height: auto;
-  }
-
-  .social-icons {
-    display: flex;
-    gap: 20px;
-  }
-
-  .social-icons img {
-    width: 25px;
-    height: auto;
-  }
-
-  .footer h3 {
-    font-size: 16px;
-    margin: 0 0 5px;
+  .footer h2 {
+    font-size: 1rem;
+    margin: 0 0 0.3125rem;
   }
 
   .footer p {
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
     margin: 0;
   }
 
   .footer a {
     color: inherit;
-    font-size: 16px;
+    font-size: 1rem;
     line-height: 1.5;
   }
 
-  .opening-hours {
-    display: flex;
-    flex-direction: column;
+  .footer a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 4px;
   }
 
-  .footer-bottom {
-    display: flex;
-    flex-direction: column;
-    gap: 25px;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-direction: column;
-  }
-
-  .footer-company {
-    display: flex;
-    flex-direction: column;
-  }
-
-
-/* DESKTOP */
-
-@media (min-width: 768px) {
-
-  .footer {
-    display: grid;
-
-    grid-template-columns: 1fr 1.5fr 1fr;
-
-    grid-template-areas:
-      "brand brand brand"
-      "address hours contact"
-      "bottom bottom bottom";
-
-    align-items: start;
-    text-align: left;
-    gap: 45px;
-
-    padding: 60px 7%;
-    
-  }
+  /* LOGO OG SOCIALE MEDIER */
 
   .footer-brand {
-    grid-area: brand;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5625rem;
+  }
+
+  .social-icons {
+    display: flex;
+    gap: 1.25rem;
+  }
+
+  .social-icons img {
+    width: 1.5625rem;
+    height: auto;
   }
 
   .footer-logo {
-    width: 230px;
+    width: 10rem;
+    max-width: 100%;
+    height: auto;
   }
 
-  .footer-address {
-    grid-area: address;
-  }
-
-  .footer-hours {
-    grid-area: hours;
-  }
-
-  .footer-contact {
-    grid-area: contact;
-    justify-self: end;
-  }
+  /* ÅBNINGSTIDER */
 
   .opening-hours {
-    flex-direction: row;
-    gap: 40px;
+    display: flex;
+    flex-direction: column;
   }
 
-  .footer-bottom {
-    grid-area: bottom;
+  /* VIRKSOMHEDSOPLYSNINGER OG LINKS */
 
-    flex-direction: row-reverse;
-    justify-content: center;
-    align-items: center;
-    gap: 25px;
-
-    margin-top: 20px;
-  }
-
-  .footer-links {
-    flex-direction: row;
-    gap: 25px;
-  }
-
+  .footer-bottom,
+  .footer-links,
   .footer-company {
-    flex-direction: row;
-    gap: 25px;
-  }
-
-  .footer h3,
-  .footer p,
-  .footer a {
-    font-size: 14px;
+    display: flex;
+    flex-direction: column;
   }
 
   .footer-bottom {
-    font-weight: bold;
+    gap: 1.5625rem;
   }
 
-}
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr 1fr;
+      grid-template-areas:
+        "brand brand brand"
+        "address hours contact"
+        "bottom bottom bottom";
+      align-items: start;
+      text-align: left;
+      gap: 2.8125rem;
+      padding: 3.75rem 7%;
+    }
+
+    /* Logo og sociale medier */
+
+    .footer-brand {
+      grid-area: brand;
+    }
+
+    .footer-logo {
+      width: 12rem;
+    }
+
+    /* Adresse, åbningstider og kontakt */
+
+    .footer-address {
+      grid-area: address;
+    }
+
+    .footer-hours {
+      grid-area: hours;
+    }
+
+    .footer-contact {
+      grid-area: contact;
+      justify-self: end;
+    }
+
+    .opening-hours {
+      flex-direction: row;
+      gap: 2.5rem;
+    }
+
+    /* Virksomhedsoplysninger og links */
+
+    .footer-bottom {
+      grid-area: bottom;
+      flex-direction: row-reverse;
+      justify-content: center;
+      align-items: center;
+      gap: 1.5625rem;
+      margin-top: 1.25rem;
+      font-weight: 700;
+    }
+
+    .footer-links,
+    .footer-company {
+      flex-direction: row;
+      gap: 1.5625rem;
+    }
+
+    /* Skriftstørrelser */
+
+    .footer h2,
+    .footer p,
+    .footer a {
+      font-size: 0.875rem;
+    }
+
+    /* Blå skillelinje */
+
+    .footer-line {
+      height: 0.25rem;
+      width: calc(100vw - 2.5rem);
+      background-color: #29257d;
+      border-radius: 0.625rem;
+      margin-left: calc(50% - 50vw + 1.25rem);
+    }
+  }
 </style>
 
