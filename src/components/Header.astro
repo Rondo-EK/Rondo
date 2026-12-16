@@ -1,0 +1,124 @@
+---
+---
+
+<header class="header">
+    <div class="header-content">
+
+        <!-- Logo -->
+        <a href="/" class="logo" aria-label="Rondo forside">
+            <span class="logo-dot"></span>
+        </a>
+
+        <!-- Navigation -->
+        <nav class="navigation" aria-label="Hovednavigation">
+            <a href="/sortiment">Sortiment</a>
+            <a href="/sortiment#bestilling">Større bestillinger</a>
+            <a href="/#ugens-tilbud">Tilbud</a>
+            <a href="/om-os">Om os</a>
+        </nav>
+
+        <!-- Sprogvalg -->
+        <div class="language-switch">
+            <button class="active" type="button">DA</button>
+            <button type="button">EN</button>
+        </div>
+
+    </div>
+
+    <div class="header-line"></div>
+</header>
+
+<style>
+.header {
+    background-color: #f9f6ef;
+    width: 100vw;
+    max-width: none;
+    box-sizing: border-box;
+    margin-left: calc(50% - 50vw);
+    padding: 35px 20px 30px;
+}
+
+.header-content {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+    padding: 0 4.5%;
+    margin-bottom: 30px;
+}
+    /* Logo */
+    .logo {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 65px;
+        height: 65px;
+        background-color: #800d24;
+        border-radius: 50%;
+        justify-self: start;
+    }
+
+    .logo-dot {
+        width: 10px;
+        height: 10px;
+        background-color: #b6d2e8;
+        border-radius: 50%;
+    }
+
+    /* Navigation */
+    .navigation {
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .navigation a {
+        color: #781d30;
+        text-decoration: none;
+        font-size: 24px;
+        font-weight: 600;
+        white-space: nowrap;
+    }
+
+    .navigation a:hover {
+        text-decoration: underline;
+        text-underline-offset: 6px;
+    }
+
+    /* Sprogvalg */
+    .language-switch {
+        display: flex;
+        align-items: center;
+        background-color: #d7dfef;
+        padding: 6px;
+        border-radius: 5px;
+        justify-self: end;
+    }
+
+    .language-switch button {
+        border: none;
+        background: transparent;
+        font-family: inherit;
+        font-size: 20px;
+        font-weight: 600;
+        color: #535963;
+        padding: 7px;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+
+    .language-switch button.active {
+        background-color: #b6d2e8;
+        color: #000;
+    }
+
+    /* Blå linje */
+    .header-line {
+        height: 4px;
+        width: 100%;
+        background-color: #29257d;
+        border-radius: 10px;
+    }
+</style>
