@@ -10,9 +10,9 @@ import snegl from "../assets/Grafik og Logo/snegl.svg?url";
 // Billeder
 import img1 from "../assets/Images/img1.webp";
 import img9 from "../assets/Images/img9.webp";
-import img3 from "../assets/Images/img3.webp";
-import img4 from "../assets/Images/img4.webp";
-import img5 from "../assets/Images/img5.webp";
+import img14 from "../assets/Images/img14.webp";
+import img17 from "../assets/Images/img17.webp";
+import img16 from "../assets/Images/img16.webp";
 import img6 from "../assets/Images/img6.webp";
 import img7 from "../assets/Images/img7.webp";
 import img8 from "../assets/Images/img8.webp";
@@ -238,38 +238,38 @@ import img8 from "../assets/Images/img8.webp";
     <div class="galleri">
 
       <img
-        src={img3.src}
-        alt="Fra hverdagen hos Rondo"
+        src={img14.src}
+        alt="Kage fra Rondo"
         loading="lazy"
       />
 
-      <img
-        src={img4.src}
-        alt="Bagværk fra Rondo"
-        loading="lazy"
-      />
-
-      <img
-        src={img5.src}
+       <img
+        src={img6.src}
         alt="Medarbejdere i bageriet"
         loading="lazy"
       />
 
       <img
-        src={img6.src}
-        alt="Boller fra Rondo"
+    src={img16.src}
+    alt="Hovedindgangen til Rondo"
+    class="indgang-billede"
+    loading="lazy"
+/>
+
+      <img
+        src={img17.src}
+        alt="Indenfor i bageriet"
         loading="lazy"
       />
 
       <img
         src={img7.src}
-        alt="Råvarer fra bageriet"
+        alt="Flødekage fra Rondo"
         loading="lazy"
       />
 
       <img
         src={img8.src}
-        alt="Friskbagt surdejsbrød"
         loading="lazy"
       />
 
@@ -578,6 +578,10 @@ import img8 from "../assets/Images/img8.webp";
     object-fit: cover;
     border-radius: 0.5rem;
   }
+
+  .galleri .indgang-billede {
+    object-position: center 16%;
+}
 
   .instagram-link {
     color: var(--black-01);
