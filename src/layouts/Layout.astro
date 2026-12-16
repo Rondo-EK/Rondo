@@ -1,32 +1,40 @@
 ---
+// Komponenter
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
-import '@fontsource-variable/inter';
-import '@fontsource/bowlby-one-sc';
 
+// Skrifttyper
+import "@fontsource-variable/inter";
+import "@fontsource/bowlby-one-sc";
 ---
 
 <!doctype html>
 <html lang="da">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<meta name="robots" content="noindex">
-		<title>Layout - Rondo</title>
-	</head>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="robots" content="noindex" />
+    <title>Rondo – Surdejsbageri på Nørrebro</title>
+  </head>
+
 	<body>
+    <!-- Header -->
     <header>
       <Header />
     </header>
+
+    <!-- Sidens indhold -->
     <main>
       <slot />
     </main>
+
+    <!-- Footer -->
     <footer>
       <Footer />
     </footer>
-	</body>
+  </body>
 </html>
 
 <style is:global>
