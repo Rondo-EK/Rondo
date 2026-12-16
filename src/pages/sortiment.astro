@@ -174,7 +174,27 @@ const data: Produkt[] = await response.json();
       </div>
     </form>
   </section>
+
+  <script>
+  // Hent bestillingsformularen
+  const form = document.querySelector<HTMLFormElement>("#webform");
+
+  // Håndter ugyldige formularfelter
+  form?.addEventListener("invalid", cancelPopup, true);
+
+  function cancelPopup(event: Event) {
+    event.preventDefault();
+
+    // Flyt fokus til det første ugyldige felt
+    const ugyldigtFelt =
+      form?.querySelector<HTMLElement>(":invalid");
+
+    ugyldigtFelt?.focus();
+  }
+</script>
+
 </Layout>
+
 
 <style>
 /* GENEREL STYLING */
@@ -437,20 +457,4 @@ const data: Produkt[] = await response.json();
 </style>
 
 
-<script>
-  // Hent bestillingsformularen
-  const form = document.querySelector<HTMLFormElement>("#webform");
 
-  // Håndter ugyldige formularfelter
-  form?.addEventListener("invalid", cancelPopup, true);
-
-  function cancelPopup(event: Event) {
-    event.preventDefault();
-
-    // Flyt fokus til det første ugyldige felt
-    const ugyldigtFelt =
-      form?.querySelector<HTMLElement>(":invalid");
-
-    ugyldigtFelt?.focus();
-  }
-</script>

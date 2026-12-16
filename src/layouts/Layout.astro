@@ -19,11 +19,11 @@ import "@fontsource/bowlby-one-sc";
     <title>Rondo – Surdejsbageri på Nørrebro</title>
   </head>
 
-	<body>
+	  <body>
     <!-- Header -->
-    <header>
+    <div class="header-layout">
       <Header />
-    </header>
+    </div>
 
     <!-- Sidens indhold -->
     <main>
@@ -31,9 +31,9 @@ import "@fontsource/bowlby-one-sc";
     </main>
 
     <!-- Footer -->
-    <footer>
+    <div class="footer-layout">
       <Footer />
-    </footer>
+    </div>
   </body>
 </html>
 
@@ -72,13 +72,23 @@ import "@fontsource/bowlby-one-sc";
 	color: var(--black-01);
   background-color: var(--beige-01);}
 
-  header, main, footer {
-    margin: 0 2rem 0 2rem;}
+  .header-layout,
+.footer-layout,
+header,
+main,
+footer {
+  margin: 0 2rem 0 2rem;
+}
     
   @media (min-width: 700px) {
-  header, main, footer {
+  .header-layout,
+  .footer-layout,
+  header,
+  main,
+  footer {
     margin: 0 6rem 0 6rem;
-  }} 
+  }
+}
 h1, h2, h3 {
   font-family: 'Bowlby One SC', sans-serif;
   font-weight: 400;
