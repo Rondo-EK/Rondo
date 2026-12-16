@@ -1,11 +1,10 @@
 ---
 import Layout from "../layouts/Layout.astro";
 import heroVideo from "../assets/herovideo.mp4?url";
+import BesogOs from "../components/BesogOs.astro";
 
 // Grafik og logo
-import rondohero from "../assets/Grafik og Logo/rondohero.svg?url";
-import croissant from "../assets/Grafik og Logo/roedcrossiant.svg?url";
-import snegl from "../assets/Grafik og Logo/snegl.svg?url";
+import rondoLogo from "../assets/Grafik og Logo/rondohero.svg?url";
 
 // Billeder
 import img1 from "../assets/Images/img1.webp";
@@ -20,82 +19,26 @@ import img8 from "../assets/Images/img8.webp";
 
 <Layout>
 
-  <!-- Hero -->
-
+    <!-- Hero -->
   <section class="hero">
-    <video autoplay muted loop playsinline>
+    <video autoplay muted loop playsinline aria-hidden="true">
       <source src={heroVideo} type="video/mp4" />
     </video>
 
     <h1 class="hero-logo">
-      <img src={rondohero} alt="Rondo - Surdejsbageri på Nørrebro" />
+      <img src={rondoLogo} alt="Rondo - Surdejsbageri på Nørrebro" />
     </h1>
 
-    <a href="#besog-os" class="hero-pil" aria-label="Besøg os">
+    <a href="#besog-os" class="hero-pil" aria-label="Gå til Besøg os">
       ↓
     </a>
-
   </section>
-
-
+  
   <!-- Besøg os -->
-
-  <section class="besog-os" id="besog-os">
-
-    <div class="besog-ramme">
-
-      <img src={snegl} alt="" class="snegl" />
-
-      <div class="croissanter">
-        <img src={croissant} alt="" class="croissant-stor" />
-        <img src={croissant} alt="" class="croissant-lille" />
-      </div>
-
-      <h2>Besøg os</h2>
-
-      <div class="besog-info">
-
-        <div class="lokation">
-          <h3>Lokation</h3>
-
-          <p>
-            <strong>Sjællandsgade 7,</strong>
-            <br />
-            2200 København N
-          </p>
-        </div>
-
-        <div class="aabningstider">
-          <h3>Åbningstider</h3>
-
-          <div class="tider">
-
-            <p>
-              <strong>Mandag - fredag</strong>
-              <br />
-              07.30-17.00
-            </p>
-
-            <p>
-              <strong>Lørdag - søndag</strong>
-              <br />
-              08.00-16.00
-            </p>
-
-          </div>
-        </div>
-
-      </div>
-
-    </div>
-
-  </section>
-
+       <BesogOs />
 
   <!-- Sortiment -->
-
   <section class="sortiment">
-
     <img
       src={img9.src}
       alt="Bagværk fra Rondo"
@@ -104,7 +47,6 @@ import img8 from "../assets/Images/img8.webp";
     />
 
     <div class="sortiment-tekst">
-
       <h2>Sortiment</h2>
 
       <p>
@@ -116,16 +58,11 @@ import img8 from "../assets/Images/img8.webp";
       <a href="/sortiment" class="knap">
         Se vores udvalg →
       </a>
-
     </div>
-
   </section>
 
-
-  <!-- Bestillinger -->
-
+    <!-- Bestillinger -->
   <section class="bestillinger">
-
     <img
       src={img1.src}
       alt="Bagværk til større bestillinger"
@@ -134,8 +71,7 @@ import img8 from "../assets/Images/img8.webp";
     />
 
     <div class="bestillinger-tekst">
-
-      <h2>Bestillinger</h2>
+      <h2>Større bestillinger</h2>
 
       <p>
         Mange sultne munde? Vi står klar med brød og bagværk
@@ -144,19 +80,14 @@ import img8 from "../assets/Images/img8.webp";
         finder vi ud af det sammen.
       </p>
 
-      <a href="/bestilling" class="knap">
+      <a href="/sortiment#bestilling-section" class="knap">
         Gå til bestillingsformular →
       </a>
-
     </div>
-
   </section>
 
-
-  <!-- Ugens tilbud -->
-
+    <!-- Ugens tilbud -->
   <section class="ugens-tilbud" id="ugens-tilbud">
-
     <h2>Ugens tilbud</h2>
 
     <p class="tilbud-intro">
@@ -164,7 +95,6 @@ import img8 from "../assets/Images/img8.webp";
     </p>
 
     <div class="tilbud-liste">
-
       <h3 class="tilbud-overskrift">Mandag - fredag</h3>
 
       <div class="tilbud">
@@ -216,45 +146,40 @@ import img8 from "../assets/Images/img8.webp";
 
         <p>- 20%</p>
       </div>
-
     </div>
-
   </section>
 
 
-  <!-- Kom indenfor -->
-
+    <!-- Kom indenfor -->
   <section class="kom-indenfor">
-
     <h2>Kom indenfor</h2>
 
-   <p>
-  Duften af friskbagt brød, smil over disken og små
-  snakke med folk fra nabolaget. <br />
-  Det er de små øjeblikke i hverdagen, der gør Rondo
-  til noget særligt.
-</p>
+    <p>
+      Duften af friskbagt brød, smil over disken og små
+      snakke med folk fra nabolaget. <br />
+      Det er de små øjeblikke i hverdagen, der gør Rondo
+      til noget særligt.
+    </p>
 
     <div class="galleri">
-
       <img
         src={img14.src}
         alt="Kage fra Rondo"
         loading="lazy"
       />
 
-       <img
+      <img
         src={img6.src}
         alt="Medarbejdere i bageriet"
         loading="lazy"
       />
 
       <img
-    src={img16.src}
-    alt="Hovedindgangen til Rondo"
-    class="indgang-billede"
-    loading="lazy"
-/>
+        src={img16.src}
+        alt="Hovedindgangen til Rondo"
+        class="indgang-billede"
+        loading="lazy"
+      />
 
       <img
         src={img17.src}
@@ -270,20 +195,19 @@ import img8 from "../assets/Images/img8.webp";
 
       <img
         src={img8.src}
+        alt="Friske æbler"
         loading="lazy"
       />
-
     </div>
 
     <a
-      href="https://www.instagram.com/"
+      href="https://www.instagram.com/rondo_cph/"
       class="instagram-link"
       target="_blank"
       rel="noopener noreferrer"
     >
       Følg med på Instagram ↗
     </a>
-
   </section>
 
 </Layout>
@@ -291,7 +215,7 @@ import img8 from "../assets/Images/img8.webp";
 
 <style>
 
-  /* GENEREL STYLING */
+    /* GENEREL STYLING */
 
   h2 {
     margin-top: 0;
@@ -312,18 +236,15 @@ import img8 from "../assets/Images/img8.webp";
     background-color: var(--burgundy-02);
   }
 
-  a:focus-visible,
-  button:focus-visible {
+  a:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 
-
-  /* HERO */
+    /* HERO */
 
   .hero {
     position: relative;
-    height: 65vh;
     overflow: hidden;
     margin-left: -2rem;
     margin-right: -2rem;
@@ -362,78 +283,6 @@ import img8 from "../assets/Images/img8.webp";
   }
 
 
-  /* BESØG OS */
-
-  .besog-os {
-    background-color: var(--blue-01);
-    max-width: 70rem;
-    margin: 4rem auto;
-    padding: 1.25rem;
-    border-radius: 0.5rem;
-  }
-
-  .besog-ramme {
-    position: relative;
-    border: 0.2rem solid #292477;
-    padding: 3.5rem 1rem 2rem;
-    text-align: center;
-  }
-
-  .besog-ramme h2 {
-    margin-bottom: 2rem;
-  }
-
-  .snegl {
-    position: absolute;
-    top: 0.5rem;
-    left: 0.5rem;
-    width: 3rem;
-  }
-
-  .croissanter {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-  }
-
-  .croissant-stor {
-    width: 3rem;
-    transform: rotate(15deg);
-  }
-
-  .croissant-lille {
-    position: absolute;
-    bottom: -0.5rem;
-    left: -1rem;
-    width: 1.5rem;
-    transform: rotate(-15deg);
-  }
-
-  .besog-info {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .besog-info h3 {
-    font-family: inherit;
-    font-weight: 600;
-    color: var(--black-01);
-    margin-top: 0;
-    margin-bottom: 1.5rem;
-  }
-
-  .besog-info p {
-    margin: 0;
-  }
-
-  .tider {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 1rem;
-  }
-
-
   /* SORTIMENT OG BESTILLINGER */
 
   .sortiment,
@@ -441,8 +290,7 @@ import img8 from "../assets/Images/img8.webp";
     display: grid;
     grid-template-columns: 1fr;
     max-width: 70rem;
-    margin-left: auto;
-    margin-right: auto;
+    margin-inline: auto;
   }
 
   .sortiment {
@@ -546,7 +394,6 @@ import img8 from "../assets/Images/img8.webp";
     border-bottom: none;
   }
 
-
   /* KOM INDENFOR */
 
   .kom-indenfor {
@@ -565,7 +412,7 @@ import img8 from "../assets/Images/img8.webp";
 
   .galleri {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 1rem;
     margin-top: 3rem;
     margin-bottom: 2rem;
@@ -581,7 +428,7 @@ import img8 from "../assets/Images/img8.webp";
 
   .galleri .indgang-billede {
     object-position: center 16%;
-}
+  }
 
   .instagram-link {
     color: var(--black-01);
@@ -589,26 +436,21 @@ import img8 from "../assets/Images/img8.webp";
   }
 
 
-  /* DESKTOP - MARGEN FRA LAYOUT */
+    /* RESPONSIV MARGEN FRA LAYOUT */
 
   @media (min-width: 700px) {
-
     .hero {
-      margin-left: -6rem;
-      margin-right: -6rem;
+      margin-inline: -6rem;
     }
-
   }
 
 
-  /* DESKTOP */
+    /* DESKTOP */
 
   @media (min-width: 768px) {
-
     /* Hero */
 
     .hero {
-      height: auto;
       aspect-ratio: 2.05 / 1;
     }
 
@@ -620,50 +462,6 @@ import img8 from "../assets/Images/img8.webp";
       bottom: 2rem;
       font-size: 5rem;
     }
-
-
-    /* Besøg os */
-
-    .besog-os {
-      margin-top: 4rem;
-      margin-bottom: 4.5rem;
-    }
-
-    .besog-ramme {
-      padding: 2rem;
-    }
-
-    .besog-info {
-      grid-template-columns: 1fr 1.4fr;
-      gap: 3rem;
-      align-items: start;
-    }
-
-    .tider {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .snegl {
-      width: 6rem;
-      top: -0.2rem;
-      left: -0.2rem;
-    }
-
-    .croissanter {
-      top: 1rem;
-      right: 1rem;
-    }
-
-    .croissant-stor {
-      width: 4rem;
-    }
-
-    .croissant-lille {
-      width: 2.5rem;
-      bottom: -1rem;
-      left: -1.5rem;
-    }
-
 
     /* Ugens tilbud */
 
@@ -684,7 +482,6 @@ import img8 from "../assets/Images/img8.webp";
       padding: 1.25rem 0;
     }
 
-
     /* Kom indenfor */
 
     .kom-indenfor {
@@ -694,20 +491,17 @@ import img8 from "../assets/Images/img8.webp";
     .galleri {
       grid-template-columns: repeat(3, 1fr);
       gap: 1.25rem 2.5rem;
-      margin-top: 3rem;
-      margin-bottom: 2rem;
     }
 
     .instagram-link {
       font-size: 1.25rem;
     }
-
   }
 
-
-  /* OVERLAPPENDE BILLEDER OG TEKST PÅ DESKTOP */
+  /* STOR DESKTOP */
 
   @media (min-width: 1024px) {
+    /* Sortiment og bestillinger */
 
     .sortiment,
     .bestillinger {
@@ -717,10 +511,6 @@ import img8 from "../assets/Images/img8.webp";
 
     .sortiment {
       margin-bottom: 1.5rem;
-    }
-
-    .bestillinger {
-      margin-bottom: 5rem;
     }
 
     .sortiment-billede {
@@ -754,238 +544,162 @@ import img8 from "../assets/Images/img8.webp";
     .bestillinger-tekst .knap {
       margin-top: 4rem;
     }
-
   }
-
   
-/* MOBIL */
+  /* MOBIL */
 
-@media (max-width: 767px) {
+  @media (max-width: 767px) {
+    /* Hero */
 
-  /* HERO */
+    .hero {
+      aspect-ratio: 1 / 1;
+    }
 
-  .hero {
-    height: auto;
-    aspect-ratio: 1 / 1;
+    .hero-logo {
+      width: 80%;
+    }
+
+    .hero-pil {
+      display: none;
+    }
+
+    /* Sortiment og bestillinger */
+
+    .sortiment,
+    .bestillinger {
+      grid-template-columns: 40% minmax(0, 1fr);
+      gap: 0.5rem;
+      background-color: var(--beige-02);
+      padding: 0.4rem;
+      border-radius: 0.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .sortiment-billede,
+    .bestillinger-billede {
+      height: 100%;
+      aspect-ratio: auto;
+      border-radius: 0.3rem;
+    }
+
+    .sortiment-tekst,
+    .bestillinger-tekst {
+      display: flex;
+      flex-direction: column;
+      padding: 0.5rem 0.4rem;
+      margin: 0;
+      background-color: transparent;
+    }
+
+    .sortiment-tekst h2,
+    .bestillinger-tekst h2 {
+      font-size: 1rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .sortiment-tekst p,
+    .bestillinger-tekst p {
+      font-size: 0.75rem;
+      font-weight: 500;
+      line-height: 1.8;
+      margin-bottom: 1.5rem;
+    }
+
+    .sortiment-tekst .knap,
+    .bestillinger-tekst .knap {
+      box-sizing: border-box;
+      font-size: 0.75rem;
+      padding: 0.6rem 0.8rem;
+      margin-top: auto;
+      margin-bottom: 0.5rem;
+      margin-inline: auto;
+      max-width: 100%;
+      text-align: center;
+      background-color: var(--burgundy-02);
+    }
+
+    /* Ugens tilbud */
+
+    .ugens-tilbud {
+      margin: 2.5rem 0.75rem 4rem;
+      padding: 1.75rem 1.5rem;
+    }
+
+    .ugens-tilbud h2 {
+      font-size: 1.75rem;
+    }
+
+    .tilbud-intro {
+      margin-bottom: 2rem;
+    }
+
+    .tilbud-overskrift {
+      font-size: 1.125rem;
+      margin-bottom: 1rem;
+    }
+
+    .tilbud {
+      padding: 1.5rem 0;
+    }
+
+    .tilbud h3 {
+      font-size: 0.9rem;
+      margin-bottom: 0.1rem;
+    }
+
+    .tilbud p {
+      font-size: 0.875rem;
+    }
+
+    /* Kom indenfor */
+
+    .kom-indenfor {
+      margin-bottom: 4rem;
+    }
+
+    .kom-indenfor h2 {
+      margin-bottom: 0.75rem;
+    }
+
+    .kom-indenfor p {
+      font-style: italic;
+      line-height: 1.8;
+    }
+
+    .kom-indenfor p br {
+      display: none;
+    }
+
+    .galleri {
+      gap: 0.5rem;
+      margin-top: 2rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .galleri img {
+      aspect-ratio: 1 / 1.03;
+      border-radius: 0;
+    }
+
+    .galleri img:nth-child(3) {
+      order: 5;
+    }
+
+    .galleri img:nth-child(4) {
+      order: 3;
+    }
+
+    .galleri img:nth-child(5) {
+      order: 4;
+    }
+
+    .galleri img:nth-child(6) {
+      order: 6;
+    }
+
+    .instagram-link {
+      font-size: 1rem;
+    }
   }
-
-  .hero-logo {
-    width: 80%;
-  }
-
-  .hero-pil {
-    display: none;
-  }
-
-
-  /* BESØG OS */
-
-  .besog-os {
-    padding: 1.5rem 1rem;
-    margin: 2.5rem auto;
-    border-radius: 0.5rem;
-  }
-
-  .besog-ramme {
-    border: none;
-    padding: 0;
-  }
-
-  .besog-ramme h2 {
-    margin-bottom: 1.5rem;
-  }
-
-  .snegl,
-  .croissanter {
-    display: none;
-  }
-
-  .besog-info {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-
-  .besog-info h3 {
-    display: none;
-  }
-
-  .lokation p {
-    font-weight: 600;
-    font-size: 0.875rem;
-  }
-
-  .lokation strong {
-  font-weight: inherit;
-}
-
-  .lokation br {
-    display: none;
-  }
-
-  .tider {
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin-bottom: 1rem;
-  }
-
-  .tider p {
-    font-size: 0.875rem;
-  }
-
-  .tider strong {
-    font-weight: 500;
-  }
-
-
-  /* SORTIMENT OG BESTILLINGER */
-
-  .sortiment,
-  .bestillinger {
-    display: grid;
-    grid-template-columns: 40% minmax(0, 1fr);
-    gap: 0.5rem;
-    background-color: var(--beige-02);
-    padding: 0.4rem;
-    border-radius: 0.5rem;
-    margin-bottom: 2rem;
-  }
-
-  .sortiment-billede,
-  .bestillinger-billede {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 0.3rem;
-  }
-
-  .sortiment-tekst,
-  .bestillinger-tekst {
-    display: flex;
-    flex-direction: column;
-    padding: 0.5rem 0.4rem;
-    margin: 0;
-    background-color: transparent;
-  }
-
-  .sortiment-tekst h2,
-  .bestillinger-tekst h2 {
-    font-size: 1rem;
-    margin-bottom: 0.4rem;
-  }
-
-  .sortiment-tekst p,
-  .bestillinger-tekst p {
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-  }
-
-  .sortiment-tekst .knap,
-  .bestillinger-tekst .knap {
-    box-sizing: border-box;
-    font-size: 0.75rem;
-    padding: 0.6rem 0.8rem;
-    margin-top: auto;
-    margin-bottom: 0.5rem;
-    margin-left: auto;
-    margin-right: auto;
-    max-width: 100%;
-    text-align: center;
-    background-color: var(--burgundy-02);
-  }
-
-
-  /* UGENS TILBUD */
-
-  .ugens-tilbud {
-    margin: 2.5rem 0.75rem 4rem;
-    padding: 1.75rem 1.5rem;
-    border-radius: 0.5rem;
-  }
-
-  .ugens-tilbud h2 {
-    font-size: 1.75rem;
-    margin-bottom: 0.5rem;
-  }
-
-  .tilbud-intro {
-    margin-bottom: 2rem;
-  }
-
-  .tilbud-overskrift {
-    font-size: 1.125rem;
-    margin-bottom: 1rem;
-  }
-
-  .tilbud {
-    padding: 1.5rem 0;
-  }
-
-  .tilbud h3 {
-    font-size: 0.9rem;
-    margin-bottom: 0.1rem;
-  }
-
-  .tilbud p {
-    font-size: 0.875rem;
-  }
-
-
-  /* KOM INDENFOR */
-
-  .kom-indenfor {
-    margin-top: 0;
-    margin-bottom: 4rem;
-  }
-
-  .kom-indenfor h2 {
-    margin-bottom: 0.75rem;
-  }
-
-  .kom-indenfor p {
-    font-style: italic;
-    line-height: 1.8;
-  }
-
-  .kom-indenfor p br {
-    display: none;
-  }
-
-  .galleri {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0.5rem;
-    margin-top: 2rem;
-    margin-bottom: 3.5rem;
-  }
-
-  .galleri img {
-    aspect-ratio: 1 / 1.03;
-    border-radius: 0;
-  }
-
-  .galleri img:nth-child(3) {
-    order: 5;
-  }
-
-  .galleri img:nth-child(4) {
-    order: 3;
-  }
-
-  .galleri img:nth-child(5) {
-    order: 4;
-  }
-
-  .galleri img:nth-child(6) {
-    order: 6;
-  }
-
-  .instagram-link {
-    font-size: 1rem;
-  }
-
-}
-
 
 </style>

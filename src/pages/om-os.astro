@@ -1,5 +1,6 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import BesogOs from "../components/BesogOs.astro";
 
 // Grafik og logo
 import bagbageriet from "../assets/Grafik og Logo/bagbageriet.svg?url";
@@ -10,19 +11,17 @@ import img2 from "../assets/Images/img2.webp";
 import img3 from "../assets/Images/img3.webp";
 import img4 from "../assets/Images/img4.webp";
 import img5 from "../assets/Images/img5.webp";
-import img13 from "../assets/Images/img13.webp";
 import img8 from "../assets/Images/img8.webp";
 import img11 from "../assets/Images/img11.webp";
 import img12 from "../assets/Images/img12.webp";
+import img13 from "../assets/Images/img13.webp";
 import img15 from "../assets/Images/img15.webp";
 ---
 
 <Layout>
 
   <!-- Hero -->
-
   <section class="hero">
-
     <img
       src={img2.src}
       alt="Teamet foran Rondo"
@@ -32,16 +31,15 @@ import img15 from "../assets/Images/img15.webp";
     <h1 class="hero-logo">
       <img src={bagbageriet} alt="Bag bageriet" />
     </h1>
-
   </section>
 
+  <!-- Besøg os -->
+       <BesogOs />
 
-  <!-- Rondos historie -->
 
+    <!-- Rondos historie -->
   <section class="historie">
-
     <div class="historie-tekst">
-
       <h2>Rondos historie</h2>
 
       <p>
@@ -72,7 +70,6 @@ import img15 from "../assets/Images/img15.webp";
         efterhånden kan udenad, til dem, der besøger os
         for første gang.
       </p>
-
     </div>
 
     <img
@@ -81,14 +78,11 @@ import img15 from "../assets/Images/img15.webp";
       class="historie-billede"
       loading="lazy"
     />
-
   </section>
 
 
-  <!-- Teamet bag brødet -->
-
+    <!-- Teamet bag brødet -->
   <section class="team">
-
     <img
       src={img4.src}
       alt="To medarbejdere med friskbagt bagværk"
@@ -97,7 +91,6 @@ import img15 from "../assets/Images/img15.webp";
     />
 
     <div class="team-tekst">
-
       <h2>Teamet bag brødet</h2>
 
       <p>
@@ -117,18 +110,12 @@ import img15 from "../assets/Images/img15.webp";
         Og vi prøver stadig nye ting. Spørg os bare,
         hvad der er kommet ud af ovnen i dag.
       </p>
-
     </div>
-
   </section>
 
-
-  <!-- Lokale råvarer -->
-
+   <!-- Lokale råvarer -->
   <section class="raavarer">
-
     <div class="raavarer-tekst">
-
       <h2>Lokale råvarer</h2>
 
       <p>
@@ -154,11 +141,9 @@ import img15 from "../assets/Images/img15.webp";
         for godt bagværk, og vi går ikke på kompromis
         med hverken smag eller kvalitet.
       </p>
-
     </div>
 
     <div class="raavarer-galleri">
-
       <img
         src={img11.src}
         alt="Friske røde ribs"
@@ -194,18 +179,13 @@ import img15 from "../assets/Images/img15.webp";
         alt="Kirsebær i bageriet"
         loading="lazy"
       />
-
     </div>
-
   </section>
 
 
   <!-- Samarbejder og leverandører -->
-
   <section class="samarbejder">
-
     <div class="samarbejder-tekst">
-
       <h2>Samarbejder &amp; leverandører</h2>
 
       <p>
@@ -231,7 +211,6 @@ import img15 from "../assets/Images/img15.webp";
         og fortæl os, hvad du har i tankerne - vi er
         altid åbne for nye idéer.
       </p>
-
     </div>
 
     <img
@@ -242,13 +221,10 @@ import img15 from "../assets/Images/img15.webp";
     />
 
     <div class="kontakt">
-
       <a href="mailto:hello@rondo.dk" class="knap">
         Kontakt os →
       </a>
-
     </div>
-
   </section>
 
 </Layout>
@@ -256,7 +232,7 @@ import img15 from "../assets/Images/img15.webp";
 
 <style>
 
-  /* GENEREL STYLING */
+    /* GENEREL STYLING */
 
   h2 {
     margin-top: 0;
@@ -284,20 +260,18 @@ import img15 from "../assets/Images/img15.webp";
     background-color: var(--burgundy-02);
   }
 
-  .knap:focus-visible {
-    outline: 2px solid var(--burgundy-01);
+  a:focus-visible {
+    outline: 2px solid currentColor;
     outline-offset: 4px;
   }
 
-
-  /* HERO */
+    /* HERO */
 
   .hero {
     position: relative;
     aspect-ratio: 1 / 1;
     overflow: hidden;
-    margin-left: -2rem;
-    margin-right: -2rem;
+    margin-inline: -2rem;
   }
 
   .hero-billede {
@@ -321,7 +295,7 @@ import img15 from "../assets/Images/img15.webp";
     width: 100%;
   }
 
-
+  
   /* RONDOS HISTORIE */
 
   .historie {
@@ -374,7 +348,7 @@ import img15 from "../assets/Images/img15.webp";
   }
 
 
-  /* LOKALE RÅVARER */
+    /* LOKALE RÅVARER */
 
   .raavarer {
     max-width: 70rem;
@@ -400,7 +374,6 @@ import img15 from "../assets/Images/img15.webp";
     object-fit: cover;
     border-radius: 0.4rem;
   }
-
 
   /* SAMARBEJDER OG LEVERANDØRER */
 
@@ -428,19 +401,19 @@ import img15 from "../assets/Images/img15.webp";
 
   /* DESKTOP */
 
+    /* RESPONSIV MARGEN FRA LAYOUT */
+
   @media (min-width: 700px) {
-
     .hero {
-      margin-left: -6rem;
-      margin-right: -6rem;
+      margin-inline: -6rem;
     }
-
   }
 
 
   /* DESKTOP */
 
   @media (min-width: 768px) {
+    /* Generel styling */
 
     h2 {
       margin-bottom: 2rem;
@@ -449,7 +422,6 @@ import img15 from "../assets/Images/img15.webp";
     p {
       margin-bottom: 2rem;
     }
-
 
     /* Hero */
 
@@ -461,7 +433,6 @@ import img15 from "../assets/Images/img15.webp";
       width: 68%;
     }
 
-
     /* Rondos historie */
 
     .historie {
@@ -469,13 +440,11 @@ import img15 from "../assets/Images/img15.webp";
       margin-bottom: 7rem;
     }
 
-
     /* Teamet bag brødet */
 
     .team {
       margin-bottom: 7rem;
     }
-
 
     /* Lokale råvarer */
 
@@ -489,7 +458,6 @@ import img15 from "../assets/Images/img15.webp";
       margin-top: 2.5rem;
     }
 
-
     /* Samarbejder og leverandører */
 
     .samarbejder {
@@ -498,17 +466,13 @@ import img15 from "../assets/Images/img15.webp";
 
     .samarbejdslogoer {
       width: 88%;
-      margin-top: 5rem;
-      margin-bottom: 5rem;
+      margin: 5rem auto;
     }
-
   }
 
-
-  /* DESKTOP - TEKST OG BILLEDER */
+    /* STOR DESKTOP */
 
   @media (min-width: 1024px) {
-
     /* Rondos historie */
 
     .historie {
@@ -516,7 +480,6 @@ import img15 from "../assets/Images/img15.webp";
       gap: 5rem;
       align-items: start;
     }
-
 
     /* Teamet bag brødet */
 
@@ -529,37 +492,38 @@ import img15 from "../assets/Images/img15.webp";
     .team-tekst {
       grid-row: auto;
     }
-
   }
   
-/* MOBIL */
+  /* MOBIL */
 
-@media (max-width: 767px) {
+  @media (max-width: 767px) {
+    /* Rondos historie */
 
-  .historie {
-    display: flex;
-    flex-direction: column;
-    gap: 3rem;
+    .historie {
+      gap: 3rem;
+    }
+
+    .historie-tekst {
+      margin: 0;
+      padding: 0;
+    }
+
+    .historie-billede {
+      margin: 0;
+    }
+
+      /* Lokale råvarer */
+
+    .raavarer-galleri {
+      margin-bottom: 0;
+    }
+
+    /* Samarbejder og leverandører */
+
+    .samarbejder-tekst h2 {
+      font-size: clamp(0.7rem, 4vw, 1.5rem);
+      white-space: nowrap;
+    }
   }
-
-  .historie-tekst {
-    margin: 0;
-    padding: 0;
-  }
-
-  .historie-tekst p:last-child {
-    margin-bottom: 0;
-  }
-
-  .historie-billede {
-    margin: 0;
-  }
-
-  .samarbejder-tekst h2 {
-  font-size: clamp(0.7rem, 4vw, 1.5rem);
-  white-space: nowrap;
-}
-
-}
 
 </style>

@@ -1,0 +1,237 @@
+---
+ // Grafik
+import croissant from "../assets/Grafik og Logo/roedcrossiant.svg?url";
+import snegl from "../assets/Grafik og Logo/snegl.svg?url";
+---
+
+<!-- Besøg os -->
+<section class="besog-os" id="besog-os">
+  <div class="besog-ramme">
+    <img src={snegl} alt="" class="snegl" />
+
+    <div class="croissanter">
+      <img src={croissant} alt="" class="croissant-stor" />
+      <img src={croissant} alt="" class="croissant-lille" />
+    </div>
+
+    <h2>Besøg os</h2>
+
+    <div class="besog-info">
+      <div class="lokation">
+        <h3>Lokation</h3>
+
+        <p>
+         <strong>Sjællandsgade 7,</strong>
+<br />
+<span>2200 København N</span>
+        </p>
+      </div>
+
+      <div class="aabningstider">
+        <h3>Åbningstider</h3>
+
+        <div class="tider">
+          <p>
+            <strong>Mandag - fredag</strong>
+            <br />
+            07.30-17.00
+          </p>
+
+          <p>
+            <strong>Lørdag - søndag</strong>
+            <br />
+            08.00-16.00
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  /* BESØG OS */
+
+  .besog-os {
+    background-color: var(--blue-01);
+    max-width: 70rem;
+    margin: 4rem auto;
+    padding: 1.25rem;
+    border-radius: 0.5rem;
+    box-sizing: border-box;
+  }
+
+  .besog-ramme {
+    position: relative;
+    border: 0.2rem solid #292477;
+    padding: 3.5rem 1rem 2rem;
+    text-align: center;
+  }
+
+  .besog-ramme h2 {
+    margin-top: 0;
+    margin-bottom: 2rem;
+  }
+
+  /* DEKORATIV GRAFIK */
+
+  .snegl {
+    position: absolute;
+    top: 0.5rem;
+    left: 0.5rem;
+    width: 3rem;
+  }
+
+  .croissanter {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+  }
+
+  .croissant-stor {
+    width: 3rem;
+    transform: rotate(15deg);
+  }
+
+  .croissant-lille {
+    position: absolute;
+    bottom: -0.5rem;
+    left: -1rem;
+    width: 1.5rem;
+    transform: rotate(-15deg);
+  }
+
+  /* LOKATION OG ÅBNINGSTIDER */
+
+  .besog-info {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .besog-info h3 {
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--black-01);
+    margin-top: 0;
+    margin-bottom: 1.5rem;
+  }
+
+  .besog-info p {
+    margin: 0;
+  }
+
+  .tider {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  /* DESKTOP */
+
+  @media (min-width: 768px) {
+    .besog-os {
+      margin-bottom: 4.5rem;
+    }
+
+    .besog-ramme {
+      padding: 2rem;
+    }
+
+    .besog-info {
+      grid-template-columns: 1fr 1.4fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .tider {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .snegl {
+      width: 6rem;
+      top: -0.2rem;
+      left: -0.2rem;
+    }
+
+    .croissant-stor {
+      width: 4rem;
+    }
+
+    .croissant-lille {
+      width: 2.5rem;
+      bottom: -1rem;
+      left: -1.5rem;
+    }
+  }
+
+   /* MOBIL */
+
+  @media (max-width: 767px) {
+    .besog-os {
+      padding: 1.5rem 1rem;
+      margin: 2.5rem auto;
+    }
+
+        .besog-ramme {
+      padding: 1.5rem 0.5rem;
+    }
+
+    .besog-ramme h2 {
+      margin-bottom: 1.5rem;
+    }
+
+        .snegl {
+      width: 4rem;
+    
+    }
+
+    .croissanter {
+      top: 0.5rem;
+      right: 0.5rem;
+    }
+
+    .croissant-stor {
+      width: 2rem;
+    }
+
+    .croissant-lille {
+      width: 1rem;
+      bottom: -0.3rem;
+      left: -0.6rem;
+    }
+
+    .besog-info h3 {
+      display: none;
+    }
+
+    .lokation p {
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .lokation strong {
+      font-weight: inherit;
+    }
+
+    .lokation br {
+      display: none;
+    }
+
+    .tider {
+      grid-template-columns: repeat(2, 1fr);
+      margin-bottom: 1rem;
+    }
+
+    .tider p {
+      font-size: 0.875rem;
+    }
+
+    .tider strong {
+      font-weight: 500;
+    }
+
+        .lokation span::before {
+      content: " ";
+    }
+  }
+</style>
