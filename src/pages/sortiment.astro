@@ -2,6 +2,10 @@
 import Layout from "../layouts/Layout.astro";
 import Produktcard from "../components/Produktcard.astro";
 
+// Grafik
+import blaaCroissant from "../assets/Grafik og Logo/blaacrossiant.svg?url";
+import roedCroissant from "../assets/Grafik og Logo/crossiant.svg?url";
+
 const endpoint = "https://honajuiuzwqsgkthgfun.supabase.co/rest/v1/Sortiment?select=*";
 const apikey = "sb_publishable_qwXW5fJiheyAZwyej_jtKQ_ZpLC6Ej2";
 
@@ -64,7 +68,7 @@ const data: Produkt[] = await response.json();
     </div>
   </section>
 
-  <img src="/red-pb.svg" alt="" class="pb" />
+  <img src={roedCroissant} alt="" class="pb" />
 
 <!-- Større bestillinger -->
   <section id="bestilling-section">
@@ -93,7 +97,7 @@ const data: Produkt[] = await response.json();
     <form id="webform">
       <div class="form-ramme">
         <div class="form-top">
-          <img src="/blue-croissant.svg" alt="" />
+            <img src={blaaCroissant} alt="" />
         </div>
 
         <div class="form-grid">

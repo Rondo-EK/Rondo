@@ -1,5 +1,6 @@
 ---
 import Layout from "../../layouts/Layout.astro";
+import croissant from "../../assets/Grafik og Logo/crossiant.svg?url";
 
 // Datatype for produkter
 interface Produkt {
@@ -66,7 +67,7 @@ const { produkt } = Astro.props;
         <p class="pris">{produkt.pris} kr.</p>
       </div>
 
-      <img src="/blue-pb.svg" alt="" class="pb" />
+      <img src={croissant} alt="" class="pb" />
 
       <div>
 
