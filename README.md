@@ -1,189 +1,223 @@
-# Teknisk dokumentation – KindDesign CPH
+# Teknisk dokumentation – Eksamensprojekt om Rondo
 
 ## Om projektet
 
-Som en del af Tema 9 har vi udviklet et designsystem og et responsivt website til KindDesign CPH. KindDesign er et kreativt fællesskab, der arrangerer meetups, talks og vidensdeling i København og internationalt. Før projektet skulle man finde oplysninger om arrangementerne på flere platforme. Vores mål var at samle dem ét sted og gøre vejen til tilmelding kort.
+I vores eksamensprojekt på 2. sememester af multimediedesignuddannelsen på EK, har vi udviklet et responsivt website og en SoMe-strategi til Rondo, et surdejsbageri på Nørrebro.
+Vores mål har været at optimere sammenhængen mellem den fysiske butik og deres online tilstedeværelse. Vi har også haft fokus på funktionalitet, og på at lette kunderejsen. Det kan der læses mere om i rapporten.
 
-På sitet skal brugeren kunne:
+På sitet skal man kunne:
 
-- Finde kommende events og se dato, tidspunkt og sted.
-- Åbne et event, læse beskrivelsen og gå videre til tilmelding på Luma.
-- Lære fællesskabet at kende gennem dets historie og billeder fra tidligere events.
+- Finde adresse, åbningstider og ugens tilbud.
+- Få et overblik over Rondos faste sortiment og se flere detaljer om specifikke produkter
+- Lave en bestillingsforspørgsel via en formular
+- Lære bageriet bedre at kende, bl.a. ved at læse mere information om dem og deres historie, råvarer og samarbejder.
 
-Ved rapportens aflevering var designet fastlagt i en klikbar prototype i Figma Design. Vi arbejdede efterfølgende videre på det kodede site. På prototypen havde vi designet fem sider, men på det kodede site nåede vi kun at kode fire af dem.
+Vi har arbejdet med wireframes og prototyper i Figma, som har dannet baggrund for det kodede site.
 
 ## Links
 
-- [GitHub-repository](https://github.com/LauraDinsen/kinddesign)
-- [Website på Netlify](https://kinddesign.netlify.app/)
-- [Research og proces i FigJam](https://www.figma.com/board/d20CiKrX4QBVgAprp3PqxG/Tema-9?node-id=308-3986)
-- [Wireframes, prototyper og designsystem i Figma](https://www.figma.com/design/F7dLLOtjtrQIwZiLBjzMUj/Wireframes-og-Prototyper--Kind-Design?node-id=0-1)
-- [Projektboard i Trello](https://trello.com/b/mCeVMZwl/t9-kinddesign)
+- [GitHub-repository] (https://github.com/Rondo-EK/Rondo)
+- [Website på Netlify](https://rondo-ek.netlify.app/)
+- [Wireframes, prototyper og designsystem i Figma](https://www.figma.com/design/OocuCkVDocd8tp3WyGGsz8/Rondo-Wireframes?node-id=92-1336&t=O6XjWAQv9JFMgshn-1)
+- [Projektboard i Trello] (https://trello.com/invite/b/6b001267fbdee6304ecc9560/ATTIfb826b7b834b01ac02c2c924396f9e20E31E2D19/eksamen)
 
 ---
 
 ## Projektstruktur
 
-Projektet er opdelt i to hovedmapper. I `public/` ligger billeder, logoer og ikoner. I `src/` ligger kildekoden til sitets sider, layouts og genbrugelige komponenter.
+I `src/` ligger assets, der indeholder logoer, billeder og grafik samt koden til sitets sider, layouts og genbrugelige komponenter.
 
-```text
-kinddesign/
+rondo/
 ├── public/
-│   ├── events-img/
-│   ├── billeder og svg
-└── src/
-    ├── assets/
-    ├── components/
-    │   ├── BrunKnap.astro
-    │   ├── Eventcard.astro
-    │   ├── Footer.astro
-    │   ├── GulKnap.astro
-    │   ├── Header-brun.astro
-    │   └── Header-gul.astro
-    ├── layouts/
-    │   └── Layout.astro
-    └── pages/
-        ├── details/
-        │   └── [id].astro
-        ├── events.astro
-        └── index.astro
-```
+├── src/
+│ ├── assets/
+│ │ ├── Grafik og Logo/
+│ │ ├── Images/
+│ │ ├── herovideo.mp4
+│ ├── components/
+│ │ ├── BesogOs.astro
+│ │ ├── Footer.astro
+│ │ ├── Header.astro
+│ │ └── Produktcard.astro
+│ ├── layouts/
+│ │ └── Layout.astro
+│ └── pages/
+│ ├── produkter/
+│ │ └── [id].astro
+│ ├── index.astro
+│ ├── om-os.astro
+│ └── sortiment.astro
+├── .gitignore
+├── astro.config.mjs
+├── package-lock.json
+├── package.json
+└── README.md
+
+````
+
 
 ### Mappe- og filbeskrivelser
 
-- **`public/`** indeholder de filer, som sitet kan bruge direkte, fx favicons, KindDesigns logoer og ikoner til Instagram og LinkedIn. I `events-img/` ligger billeder til events.astro-siden.
-- **`src/assets/`** er mappen til ressourcer, der importeres i kildekoden. Vi har ikke rigtigt benyttet denne, da vi brugte mappen public i stedet.
-- **`src/components/`** indeholder genbrugelige dele af sitet. `Eventcard.astro` viser et event som et kort. Her ligger også footeren samt de brune og gule varianter af knapper og header.
+- **`src/assets/`** er mappen til ressourcer, der importeres i vores kode. Der er bl.a. billeder og grafik.
+- **`src/components/`** indeholder genbrugelige dele af sitet. `Produktcard.astro` bruges til at vise det enkelte produkt i sortimentsoversigten. Her ligger også `Header.astro` og `Footer.astro`.
 - **`src/layouts/`** indeholder `Layout.astro`, som definerer den fælles grundstruktur for siderne.
 - **`src/pages/`** indeholder sitets sider.
-- **`src/pages/details/`** indeholder `[id].astro`, som er skabelonen til eventdetaljer. `[id]` er den del af URL'en, der varierer fra event til event, så den samme skabelon kan bruges til flere arrangementer.
+- **`src/pages/details/`** indeholder `[id].astro`, som er skabelonen til produktdetaljer. `[id]` er den del af URL'en, der varierer fra produkt til produkt, så den samme skabelon kan bruges til at vise detaljer for flere forskellige produkter.
 
 ## Hvordan koden fungerer
 
 ### Fra Supabase til detaljesiden
 
-Vi har selv indtastet vores events i en tabel i Supabase. Hver række svarer til ét event, og kolonnerne indeholder oplysninger som navn, dato, adresse og beskrivelse.
+Vi har selv indtastet produktdata i Supabase, i en tabel kaldet `sortiment`. Hver række præsenterer et produkt, og de forskellige kolonner indeholder oplysninger om produktet. Kolonnerne indeholder bl.a. oplysninger om: produktets titel, pris, uddybende beskrivelser, ingredienser mm.
 
-På detaljesiden bruger vi `fetch()` til at hente oplysningerne. Vi sender forespørgslen til et _endpoint_, som er webadressen til vores eventtabel i Supabase. Sammen med forespørgslen sender vi en API-nøgle i en _header_. Nøglen giver adgang til de data, som projektet tillader at læse. Med `response.json()` får vi svaret som en liste af eventobjekter, som vi kan bruge i koden.
+I `sortiment.astro` bruger vi `fetch()`til at hente data fra Supabases REST API. Vi sender forespørgslen til et endpoint, som er webadressen til vores tabel. Sammen med forespørgslen sender vi en API-nøgle i en header. Nøglen identificerer projektets API-adgang, mens databasens adgangsregler bestemmer, hvilke data der må læses.
+
+Med `res.json()` omdanner vi svaret fra API'et til JavaScript-data, som vi kan arbejde videre med:
+
+
+```javascript
+const options = {
+ headers: { apikey: apikey },
+};
+
+
+const data = await fetch(endpoint, options).then((res) => res.json());
+````
+
+`endpoint` og `apikey` er defineret tidligere i filen.
+
+Vi bruger derefter `map()` til at gennemgå listen af produkter og vise et produktkort for hvert produkt:
+
+```astro
+<div class="produkt-grid">
+   {data.map((produkt) => (
+       <Produktcard produkt={produkt} />
+   ))}
+</div>
+```
+
+Ved at sende produktobjektet videre som props til `Produktcard.astro` kan vi genbruge den samme komponent til hele sortimentet. Vi behøver derfor ikke skrive HTML til hvert enkelt produkt manuelt.
 
 ### Én skabelon til flere events
 
-Vi har én skabelon til alle detaljesiderne, `src/pages/details/[id].astro`. De firkantede parenteser betyder, at `id` er en variabel del af webadressen. Et event med id `3` får fx adressen `/details/3`.
-
-En _static path_ er i denne sammenhæng en konkret webadresse, som Astro bygger en side til på forhånd. Funktionen `getStaticPaths()` fortæller Astro, hvilke adresser der skal oprettes. I vores kode gennemgår funktionen listen fra Supabase og giver Astro to ting for hvert event:
-
-- `params` indeholder eventets id og bestemmer dermed sidens adresse.
-- `props` indeholder selve eventobjektet og giver siden adgang til de oplysninger, den skal vise.
-
-På den måde kan Astro bygge en separat side for hvert event ud fra den samme skabelon.
-
-### Sådan viser vi data med `{event.eventnavn}`
-
-I skabelonen henter vi eventobjektet fra `Astro.props`. Derefter kan vi indsætte oplysningerne direkte i sidens HTML:
+Vi har udviklet komponenten `Productcard.astro` som fungerer som en fælles skabelon for alle produktkortene i sortimentoversigten.
+Når vi skal bruge komponenten på sortiment-siden, så importerer vi den først i frontmatteren (området mellem de to ---).
 
 ```astro
 ---
-const { event } = Astro.props;
+import Produktcard from "../components/Produktcard.astro";
 ---
-
-<h1>{event.eventnavn}</h1>
-<p>{event.dato}</p>
-<p>{event.beskrivelse}</p>
 ```
 
-Det, vi skriver inde i `{ }`, kaldes et _JavaScript-udtryk_. Krølleparenteserne fortæller Astro, at værdien af udtrykket skal indsættes på den plads i HTML'en. Skrivemåden `event.eventnavn` kaldes _punktnotation_. Her er `event` objektet for det valgte arrangement, og `eventnavn` er den egenskab, vi vil læse. Hvis eventet hedder _Real Talk_, bliver `{event.eventnavn}` derfor til teksten _Real Talk_ i sidens overskrift.
+Her er et udsnit af produktkortets opbygning:
+
+```astro
+<div class="grid-card">
+   <a class="card-link" href={`/produkter/${produkt.id}`}>
+       <article class="card">
+           <img src={`https://honajuiuzwqsgkthgfun.supabase.co/storage/v1/object/public/produkt-billeder/thumbnail/${produkt.id}.webp`} alt="">
+           <div class="card-text">
+               <h3>{produkt.titel}</h3>
+               <p>{produkt.card_beskrivelse}</p>
+               <span class="card-knap">Læs mere</span>
+           </div>
+       </article>
+   </a>
+</div>
+```
+
+- `produkt.id` bruges både til at finde produktets thumbnail i Supabase Storage og til at opbygge linket til den tilhørende detaljeside Produktets id er det fælles bindeled mellem produktdata, produktkort, billeder og produktdetaljeside.
+- `produkt.titel` viser produktets navn i kortets overskrift.
+- `produkt.card_beskrivelse` viser den korte produktbeskrivelse. Den adskiller sig fra `produkt.beskrivelse`, som vi anvender på detaljesiden.
+- `span`-elementet viser teksten "Læs mere" og styles som en CTA. Det er ikke en selvstændig knap, da hele kortet allerede er omsluttet af et link (`a`). På den måde er hele produktkortet klikbart.
+- `article` grupperer informationen om det enkelte produkt i et selvstændigt, semantisk HTML-element.
+
+### Én skabelon til produktdetaljesider
+
+Vi har én skabelon til alle produktdetaljesider, `src/pages/produkter/[id].astro`. De firkantede parenteser betyder, at `id` er en variabel del af URL'en. Et produkt med id `3` vil eksempelvis få adressen `/produkter/3`.
+
+På produktdetaljesiden henter vi produktobjektet fra `Astro.props` og indsætter de relevante oplysninger direkte i HTML'en:
+
+```astro
+---
+const { produkt } = Astro.props;
+---
+
+
+<h1>{produkt.titel}</h1>
+<p>{produkt.beskrivelse}</p>
+<p class="pris">{produkt.pris} kr.</p>
+```
 
 ### Fælles layouts og komponenter
 
-Vi genbruger header og footer på tværs af siderne, så navigationen er genkendelig. Knapper til centrale handlinger følger også en fælles komponent. Vi har arbejdet mobile-first og tilpasset layoutet til større skærme.
-
----
-
-## Navngivning
-
-Vi har givet komponenterne navne efter deres funktion og udseende. Fx er `Eventcard.astro` et eventkort, mens `Header-brun.astro` er den brune variant af headeren. På detaljesiden importerer vi den som `HeaderBrun` og bruger den som `<HeaderBrun />`.
+Vi benytter `Layout.astro` på alle de vedhæftede sider. Projektet indeholder desuden fælles header- og footerkomponenter, som kan genbruges på tværs af sitet, samt produktkortet, der benyttes i sortimentsoversigten. Vi har navngivet komponenter efter deres funktion, så det er nemmere for teamet at forstå mappestrukturen og få overblik over mappestrukturen.
 
 ### Eksempler på variabler
 
-- `endpoint` indeholder adressen til Supabases API.
-- `apikey` indeholder den API-nøgle, vi sender med forespørgslen.
-- `options` indeholder forespørgslens indstillinger, herunder `headers`.
-- `data` indeholder listen af events fra Supabase.
-- `event` er det enkelte arrangement, vi arbejder med.
+- `endpoint` – adressen til Supabases API.
+- `apikey` – API-nøglen, der sendes med forespørgslen.
+- `options` – forespørgslens indstillinger, herunder headers.
+- `data` – listen af produkter fra Supabase.
+- `produkt` – det enkelte produktobjekt.
+- `id` – produktets id fra URL'en.
+- `form` – reference til bestillingsformularen i HTML'en.
+- `heroVideo` – den importerede hero-video på forsiden.
 
 ### Eksempler på funktioner og metoder
 
-- `getStaticPaths()` definerer, hvilke eventadresser Astro skal bygge.
-- `fetch()` henter data fra vores endpoint.
-- `map()` gennemgår listen af events og opretter `params` og `props` for hvert event.
-- `toString()` laver eventets numeriske id om til tekst.
+- getStaticPaths() – Definerer de produktadresser, Astro skal generere.
+- fetch() – Henter produktdata fra Supabase.
+- json() – Omdanner API-svaret til JavaScript-data.
+- map() – Gennemgår produktlisten og opretter produktkort eller produktdetaljesider.
+- toString() – Omdanner produktets id til tekst.
+- querySelector() – Finder et HTML-element, fx formularen.
+- addEventListener() – Lytter efter en hændelse, fx et ugyldigt formularfelt.
+- preventDefault() – Forhindrer browserens standardhandling ved en hændelse.
 
 ---
 
 ## Kommentarer i koden
 
 Vi har sat kommentarer ind i koden undervejs. Blandt andet hjælper det os, når vi samarbejder om at kode det endelige site, og skal forestå hinandens kode. For det andet hjælper det os selv med at skabe overblik over koden - hvis man for eksempel leder efter noget særligt.
-Fordi vi stadig finder js udfordrende, har vi også nogle mere forklarende kommentarer, som vi kan kigge tilbage på senere og forstå hvordan vi har gjort.
-
-På detaljesiden har vi fx skrevet en kort kommentar om `toString()`:
-
-```javascript
-//  toString laver tal om til tekst
-```
-
-Kommentaren knytter sig til `event.id.toString()`. I Supabase er id'et et tal, mens Astro bruger det som tekst i sidens adresse.
 
 ---
 
 ## Data og JSON-struktur
 
-Supabase returnerer vores tabeldata som JSON. Her er et udsnit af de felter, der hører til eventet _Real Talk_:
+Supabase returnerer data fra tabellen `Sortiment` i JSON-format. Her er et eksempel:
 
 ```json
 {
   "id": 3,
-  "eventnavn": "Real Talk",
-  "dato": "2026-07-01",
-  "tid": "18:00:00",
-  "lokation": "Copenhagen",
-  "kategori": "talk"
+  "titel": "Eksempel på bagværk",
+  "card_beskrivelse": "En kort introduktion til produktet.",
+  "beskrivelse": "En uddybende beskrivelse af produktet.",
+  "pris": 30,
+  "ingredienser": "Eksempel på ingredienser",
+  "allergener": "Eksempel på allergener",
+  "anbefaling": "Eksempel på serveringsforslag"
 }
 ```
-
-### Felter vi bruger
-
-| Felt                    | Hvad det indeholder eller bruges til                                                         |
-| ----------------------- | -------------------------------------------------------------------------------------------- |
-| `id`                    | Eventets unikke nummer. Vi bruger det i detaljesidens adresse og til at finde eventbilledet. |
-| `eventnavn`             | Eventets navn, som vises i sidens hovedoverskrift.                                           |
-| `dato` og `tid`         | Dato og starttidspunkt for arrangementet.                                                    |
-| `lokation` og `adresse` | Byen og den konkrete adresse, hvor eventet foregår.                                          |
-| `beskrivelse`           | Introduktionen til arrangementet.                                                            |
-| `kategori`              | Typen af event, fx `talk`, `meetup` eller `skillshare`.                                      |
-| `details`               | Uddybende oplysninger under _Event Details_.                                                 |
-| `Agenda`                | Programmet, der vises under _Agenda_. Feltnavnet starter med stort `A`, også i koden.        |
-| `know`                  | Praktiske oplysninger under _A few things to know_.                                          |
-| `billeder`              | Billedoplysninger i tabellen. På detaljesiden sammensætter vi billedets adresse ud fra `id`. |
-| `created_at`            | Tidspunktet, hvor rækken blev oprettet i Supabase.                                           |
 
 ---
 
 ## Git og branches
 
-Vi har brugt Git til versionsstyring og GitHub til at samarbejde om koden. Vi har to faste branches, `main` og `deploy`. Derudover har vi oprettet en ny branch fra `main`, hver gang vi er gået i gang med en ny arbejdsopgave.
+Vi anvender Git til versionsstyring og GitHub til samarbejde om projektets kode. Det gør det muligt at gemme ændringer, arbejde på forskellige dele af sitet og bevare en historik over udviklingsprocessen.
 
 ### Vores branches
 
 - **`main`** er vores fælles branch, hvor vi samler de færdige opgaver.
 - **Opgavebranches** har vi navngivet efter den enkelte arbejdsopgave, så vi nemt kunne se, hvilken del af sitet vi arbejdede på i hver branch.
-- **`deploy`** er den branch, som Netlify bruger til at udgive sitet.
+- **`deploy-netlify`** er den branch, som vi pusher til, når vi skal deploye eller opdatere på netlify
 
 ### Workflow
 
 1. Når vi starter på en ny opgave, opretter vi en branch fra `main` og giver den et navn, der beskriver opgaven.
 2. Vi laver ændringerne i opgavens branch og gemmer dem i commits.
 3. Når opgaven er færdig, merger vi opgavens branch ind i `main` på GitHub.
-4. Når vi vil udgive en ny version af sitet, merger vi `main` ind i `deploy`. Netlify bygger og udgiver derefter sitet fra `deploy`.
+4. Når vi vil udgive en ny version af sitet, merger vi `main` ind i `deploy-netlify`. Netlify bygger og udgiver derefter sitet fra `deploy-netlify`.
 
 ---
 
@@ -191,17 +225,16 @@ Vi har brugt Git til versionsstyring og GitHub til at samarbejde om koden. Vi ha
 
 - Vi har brugt WebP til billeder for at begrænse filstørrelsen og mængden af data, der skal hentes.
 - Astro genererer HTML på forhånd og begrænser mængden af JavaScript, som sendes til browseren.
-- Vi har samlet kommende events i én oversigt. Brugeren kan se, hvornår og hvor et event foregår, og dermed undgå at åbne flere sider for at finde et relevant arrangement.
+- Vi bruger mindre billeder til thumbnails end billederne på produktsiden, hvilket begrænser billeddataen.
 
 ---
 
 ## Udfordringer undervejs
 
-**Sortering og filtrering med JavaScript.** Vi synes stadig, at JavaScript er svært. På eventlisten ville vi gerne gøre det muligt at sortere og filtrere arrangementerne. Vi havde en idé om, hvordan det skulle fungere for brugeren, men det var svært at omsætte den til kode. Når vi går i stå, søger vi vejledning hos underviserne. Det hjælper os med at forstå koden og komme videre med opgaven.
+**Filkomprimering:** Da vi udførte lighthouse test, fandt vi, at nogle af filerne på sitet kunne optimeres ved at blive komprimeret. Vi komprimerede dem til dels, men vurdere at vi ikke kunne komprimere dem mere, uden at det ville gå ud af kvaliteten af billederne. Derfor arbejdede vi på at finde en balance mellem optimering af hjemmesidens performance, og kvaliteten af video- og billedmateriale på hjemmesiden.
 
-**Samarbejde med Git.** Det krævede tilvænning at arbejde i hver vores branch. Hvis vi undervejs fik øje på noget, vi gerne ville ændre på en anden side, måtte vi først afklare, om en anden allerede arbejdede på den. Vi skulle derfor øve os i at holde ændringerne i hver branch til den konkrete opgave. Det krævede mere koordinering, men gjorde det også lettere at arbejde parallelt og mindskede risikoen for konflikter, når vi mergede vores ændringer.
-
-**Tid til kodning.** Da tiden til kodning var begrænset, valgte vi at bruge den på at gøre fire sider færdige. Derfor findes siden om KindDesigns samarbejdspartnere i vores Figma-prototype, men den indgår ikke i det kodede website.
+**Fra prototype til kodet site:**
+En anden udfordring var at få det kodede site til at stemme overens med vores prototype i Figma. Vi arbejdede med forskellige ideer og udkast, og i sidste ende, lykkedes det os at skabe et kodet site, som i høj graf afspejler vores oprindelige design i Figma.
 
 ---
 
@@ -209,11 +242,11 @@ Vi har brugt Git til versionsstyring og GitHub til at samarbejde om koden. Vi ha
 
 Hvis vi skulle arbejde videre med projektet, ville vi især fokusere på følgende:
 
-- **Brugertest af det kodede site.** Vi vil gerne gennemføre brugertest af det kodede site og foretage iterationer i koden.
+- **Brugertest af det kodede site.** Vi vil gerne gennemføre flere brugertest af det kodede site og foretage iterationer i koden.
 
 - **Øget tilgængelighed.** Vi vil gerne undersøge hvor tilgængelig vores kodede site er, og optimere.
 
-- **En side om samarbejdspartnerne.** Vi vil gerne kode partnersiden fra Figma-prototypen, så besøgende også på det færdige site kan se, hvem KindDesign samarbejder med, og hvilken rolle hver partner har i fællesskabet.
+- **B2b** Vi kunne overveje at viderudvikle sitet ift. optimering, ifm. b2b-kunder og større bestillinger. Bl.a. kunne man inkorporere informationer om kuverter mm.
 
 ---
 
